@@ -1058,7 +1058,7 @@ pay of employees; this leaves the property share unaffected.</p>
 """)
 
     # ------------------------------------------------------------------ limits & method
-    body.append("""
+    body.append(f"""
 <section class="band sec"><div class="wrap grid2">
 <div>
 <h2>Limits of these comparisons</h2>
@@ -1075,6 +1075,13 @@ research cited revises the land shares, not the household counts.</li>
 Italian interest and dividends. The Mexican 2018 survey could not be downloaded and is left out.</li>
 <li><b>National accounts</b> count income households do not receive in cash: returns inside pension and insurance
 funds, and in some countries the income owners take out of unincorporated firms that keep separate accounts.</li>
+<li><b>Survey coverage.</b> On the cash definition (X1) the surveys find property income equal to
+{p(M("USA", 2024, "X1", "K_over_Y"))} of income in the US (2024), {p(M("ITA", 2022, "X1", "K_over_Y"))} in Italy
+(2022) and {p(M("MEX", 2024, "X1", "K_over_Y"))} in Mexico (2024); the national accounts give
+{p(O("USA", year=2024))}, {p(O("ITA", year=2022))} and {p(O("MEX", year=2024))}. Part of the gap is the
+national accounts' wider definition; part is income the surveys miss, above all at the top. This page does not
+measure the two parts, and they differ by country, so a gap of a point or two between countries' survey shares is
+not reliable evidence of a real difference.</li>
 <li><b>ILO status</b> figures are modelled estimates that fill gaps in national labour-force surveys.</li>
 <li><b>The 1962-2019 series</b> has no hours, so the labour test uses pay; units with low pay count as not
 working.</li>
