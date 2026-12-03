@@ -2,6 +2,9 @@
 Here is a collection of coding projects I have worked on over the years, either during my education, for small work projects, or otherwise. I have uploaded various projects that tackle repetitive tasks, model physical phenomena, or perform data science analysis.
 
 # Links to notebooks with summaries:
+## [Who lives from property? Property income in the United States, 2024](https://github.com/neillinehan/NeilLinehanPortfolio/blob/main/property-income/README.md)
+Measures how many Americans receive more than 15% of their income from owning things rather than from selling their labour (Mao's 1933 line between a middle and a rich peasant), under thirteen definitions: from interest and dividends, through profit from hired workers and the rental value of owned homes, to unsold gains and retirement-account returns. Built from the 2025 Survey of Consumer Finances with replicate-weight standard errors, the 2024 American Community Survey for states, sex and occupation, and the Piketty-Saez-Zucman distributional national accounts for 1962-2019. Results run from about one family in ten on Mao's rule to two in five on a full accrual basis, with breakdowns by race, class, age, wealth, education and state.
+
 ## [Which workers will benefit from closing the Productivity Pay Gap?](https://github.com/neillinehan/NeilLinehanPortfolio/blob/main/productivity-pay-gap/productivity_pay_gap.ipynb)
 Code behind my article [Which workers will benefit from closing the Productivity Pay Gap?](https://neillinehan.substack.com/p/which-workers-will-benefit-from-closing). It rebuilds EPI's productivity-pay gap in dollars per hour, ties the S&P 500 to profits capitalized at the interest rate, projects the market under three gap scenarios, and finds the breakeven saving rate by age at which workers prefer faster wage growth over a faster-growing market. Data is pulled live from FRED, EPI and Shiller; needs a free FRED API key.
 

@@ -1,0 +1,27 @@
+item,label,value,unit
+wages,Wages and salaries,10975.3643022025,$bn
+interest,Taxable interest,314.76271293258554,$bn
+taxexempt_interest,Tax-exempt interest,70.24698947455032,$bn
+dividends,Dividends,459.5284271536791,$bn
+kg_realized,Realized capital gains (net),1317.3059188605891,$bn
+sche,"Net rent, royalties, trusts, partnerships, S corporations (Schedule E)",1498.2803391135299,$bn
+sche_active,  of which from businesses the family manages,1068.5164383179172,$bn
+sche_passive,"  of which passive (rent, royalties, trusts, other investments)",429.76390079561287,$bn
+schc_f,Sole proprietorship and farm income (Schedules C and F),1118.170015704752,$bn
+ss_pension,Social Security and pensions,2214.1586373509676,$bn
+ret_withdrawals,Withdrawals from retirement accounts,589.5395695365073,$bn
+home_value,Value of owner-occupied homes,47244.9617715885,$bn
+home_debt,Debt secured by owner-occupied homes,13582.509682533335,$bn
+mortgage_interest,Mortgage interest on owner-occupied homes (estimated),577.1634847152367,$bn
+property_tax_reported,Property tax on owner-occupied homes,428.1441653421019,$bn
+other_re,"Other real estate, net of its debt",15716.013501890753,$bn
+business_equity,Business equity,31491.774165678064,$bn
+retirement_accts,Retirement accounts,33411.98433582439,$bn
+equity_nonret,Stocks and funds outside retirement accounts,30807.076334004927,$bn
+networth,Net worth,166274.89762952516,$bn
+families,Families,134.96369069015205,m
+persons,Persons in families,307.43838374986325,m
+owner_share,Share of families owning their home,0.6556494418444808,share
+employer_1plus,Share of families employing 1+ hired workers,0.05820205264727114,share
+employer_2plus,Share of families employing 2+ hired workers,0.043247765707193214,share
+employer_10plus,Share of families employing 10+ hired workers,0.010455181346133454,share
