@@ -144,6 +144,7 @@ python scf_estimates.py work/scf2022_family.parquet DATA/p22_rw1.dta results 202
 python scf_sensitivity.py work/scf2025_family.parquet DATA/p25_rw1.dta results
 python scf_checks.py work/scf2025_family.parquet DATA/p25_rw1.dta results/scf_checks.csv
 python scf_totals.py work/scf2025_family.parquet results/scf_totals.csv
+python homeowner_profile.py work/scf2025_family.parquet DATA/p25_rw1.dta results/homeowner_profile.csv 2024
 
 # ACS (folder holding the unzipped psam_hus*.csv and psam_pus*.csv), DINA, BEA
 python acs_analysis.py DATA/acs_csv results
@@ -185,6 +186,7 @@ body only, for publishing; `--compare-url=` and `--report-url=` then set the add
 | `scf_sensitivity.py` | Re-estimates the main shares under 16 alternative assumptions |
 | `scf_checks.py` | Direct tests of the earlier review's "median homeowner" and "middle-aged owner with a 401(k)" calculations |
 | `scf_totals.py` | Weighted SCF totals for comparison with national accounts |
+| `homeowner_profile.py` | Homeowners at or below 15% and above it, on the Mao rule, with the own home counted (B1) and on the accrual basis (A2): age, race, education, family, work, Mao class, income, wealth, home and mortgage; and the share above 15% by whether the reference person works and whether the home is paid off |
 | `acs_analysis.py` | States, sex, occupation and class of worker from the ACS |
 | `dina_analysis.py` | 1962-2019 shares from the distributional national accounts |
 | `bea_tables.py` | Reads BEA national-accounts tables |

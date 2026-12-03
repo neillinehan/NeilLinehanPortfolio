@@ -1,0 +1,316 @@
+definition,group,n_obs,variable,label,value,se
+All homeowners,all,2922,pct_of_homeowners,Share of homeowners,1.0,0.0
+All homeowners,all,2922,families_m,"Families, millions",88.48886847026935,
+All homeowners,all,2922,age_median,Median age of reference person,58.0,0.25621633268350225
+All homeowners,all,2922,age_u45,Under 45,0.2680960010097838,0.0031356830142738254
+All homeowners,all,2922,age_45_64,45-64,0.36499821878525607,0.004164726882236626
+All homeowners,all,2922,age_65p,65 or older,0.3669057802049602,0.002992363299988037
+All homeowners,all,2922,white,White non-Hispanic,0.6891441157124529,0.008301427534505905
+All homeowners,all,2922,black,Black non-Hispanic,0.09825167063843705,0.00592041446717002
+All homeowners,all,2922,hispanic,Hispanic,0.0940355199411057,0.005912410191490448
+All homeowners,all,2922,asian,Asian,0.04589636423088019,0.0036406919214197362
+All homeowners,all,2922,other_race,Other or multiple races,0.07267232947712421,0.004942690412624963
+All homeowners,all,2922,ba_plus,Bachelor's degree or more,0.4668360526734031,0.011178072047490672
+All homeowners,all,2922,no_college,High school or less,0.2769452165326958,0.010744053930128073
+All homeowners,all,2922,couple,Couple,0.656638059906502,0.00979342195905713
+All homeowners,all,2922,single_woman,Single woman,0.22120756655970114,0.007303081120401387
+All homeowners,all,2922,single_man,Single man,0.12215437353379699,0.006562068033193036
+All homeowners,all,2922,kids,Children at home,0.40850728366013467,0.008943589651660635
+All homeowners,all,2922,works_employee,Works for someone else,0.5103646900304118,0.007039031156530237
+All homeowners,all,2922,works_self,Self-employed or partner,0.13227097711213925,0.005640323056119893
+All homeowners,all,2922,retired,"Retired, disabled, or 65+ not working",0.32980573494828,0.0066486672639195915
+All homeowners,all,2922,not_working_u65,Other not working (under 65),0.027558597909168862,0.002603616289648161
+All homeowners,all,2922,cls_worker,Mao class: worker,0.5193895776596735,0.007790133742414508
+All homeowners,all,2922,cls_middle,Mao class: middle peasant (incl. well-to-do),0.053802638711015496,0.00401881212145684
+All homeowners,all,2922,cls_poor,Mao class: poor peasant,0.01921563379686681,0.0023215091793247168
+All homeowners,all,2922,cls_rich,Mao class: rich peasant,0.05024282088696341,0.003880364930017718
+All homeowners,all,2922,cls_top,Mao class: capitalist or landlord,0.047415176651632474,0.00332095496323829
+All homeowners,all,2922,cls_nonwork,Mao class: not working,0.30993415229384835,0.0070146456209865485
+All homeowners,all,2922,income_median,"Median income (realized, before tax)",106228.0,2645.746954782396
+All homeowners,all,2922,wages_median,Median wages and salaries,53200.0,2227.765375849162
+All homeowners,all,2922,inc_bottom40,In bottom 40% of all families by income,0.2843978405402178,0.009218642986661526
+All homeowners,all,2922,inc_top20,In top 20% by income,0.27178086085705544,0.007010584509721084
+All homeowners,all,2922,networth_median,Median net worth,460966.0,24973.8829581895
+All homeowners,all,2922,nw_bottom50,In bottom half of all families by net worth,0.29119001299949243,0.009431016841805405
+All homeowners,all,2922,nw_top10,In top 10% by net worth,0.14699676865303232,0.004364640092746162
+All homeowners,all,2922,home_value_median,Median home value,371800.0,10285.10339124514
+All homeowners,all,2922,home_equity_median,Median home equity,229400.0,5591.91038611811
+All homeowners,all,2922,home_to_income,Median home value / income,3.374233073196477,0.056308362330452735
+All homeowners,all,2922,mortgage,Has a mortgage or home loan,0.6409534734407665,0.00815151406226878
+All homeowners,all,2922,nir_median,Median net rental value of own home,4219.887206260939,253.82127353912418
+All homeowners,all,2922,nir_negative,Net rental value of own home below zero,0.21922037306407754,0.00784658196558695
+All homeowners,all,2922,other_re,Owns other real estate,0.23391004679664337,0.008468096396584773
+All homeowners,all,2922,business,Owns a business,0.18790832647708514,0.007033185680984363
+All homeowners,all,2922,retirement,Has a retirement account,0.647430880492189,0.01075546629659468
+All homeowners,all,2922,income_low_year,Says 2024 income was unusually low,0.10507797571026793,0.0059461783949911
+All homeowners,all,2922,income_high_year,Says 2024 income was unusually high,0.10540476457962922,0.005297677426159303
+Mao rule,at or below 15%,1946,pct_of_homeowners,Share of homeowners,0.8642588679651786,0.005891408141044888
+Mao rule,at or below 15%,1946,families_m,"Families, millions",76.47727770270397,
+Mao rule,at or below 15%,1946,age_median,Median age of reference person,56.6,0.7682239541925898
+Mao rule,at or below 15%,1946,age_u45,Under 45,0.28948191346437263,0.004024349573725096
+Mao rule,at or below 15%,1946,age_45_64,45-64,0.36471729956195736,0.005596732272088976
+Mao rule,at or below 15%,1946,age_65p,65 or older,0.34580078697366995,0.004509901446341934
+Mao rule,at or below 15%,1946,white,White non-Hispanic,0.6715498653318946,0.009367373546435086
+Mao rule,at or below 15%,1946,black,Black non-Hispanic,0.10934512825591106,0.00688505952479875
+Mao rule,at or below 15%,1946,hispanic,Hispanic,0.09876174016787163,0.006585553978056808
+Mao rule,at or below 15%,1946,asian,Asian,0.040887361693248636,0.003674114112435231
+Mao rule,at or below 15%,1946,other_race,Other or multiple races,0.079455904551074,0.005800243632139463
+Mao rule,at or below 15%,1946,ba_plus,Bachelor's degree or more,0.43769833487047516,0.012048010046584123
+Mao rule,at or below 15%,1946,no_college,High school or less,0.29785381831352786,0.011729912438626802
+Mao rule,at or below 15%,1946,couple,Couple,0.6426353884238682,0.011015809335918567
+Mao rule,at or below 15%,1946,single_woman,Single woman,0.23414225205705735,0.008218422214891673
+Mao rule,at or below 15%,1946,single_man,Single man,0.12322235951907437,0.006943562648113687
+Mao rule,at or below 15%,1946,kids,Children at home,0.4205958590096991,0.00972797151967444
+Mao rule,at or below 15%,1946,works_employee,Works for someone else,0.5562648095054461,0.00759346715903804
+Mao rule,at or below 15%,1946,works_self,Self-employed or partner,0.1005790538917773,0.005737656280414779
+Mao rule,at or below 15%,1946,retired,"Retired, disabled, or 65+ not working",0.31273153848781254,0.007322974369014425
+Mao rule,at or below 15%,1946,not_working_u65,Other not working (under 65),0.030424598114963997,0.0028226080832324217
+Mao rule,at or below 15%,1946,cls_worker,Mao class: worker,0.6009640558727749,0.007705385266242388
+Mao rule,at or below 15%,1946,cls_middle,Mao class: middle peasant (incl. well-to-do),0.06225452461871882,0.004633285556041778
+Mao rule,at or below 15%,1946,cls_poor,Mao class: poor peasant,0.022234199653657985,0.002690598799090969
+Mao rule,at or below 15%,1946,cls_rich,Mao class: rich peasant,0.0,0.0
+Mao rule,at or below 15%,1946,cls_top,Mao class: capitalist or landlord,0.0,0.0
+Mao rule,at or below 15%,1946,cls_nonwork,Mao class: not working,0.3145472198548481,0.0075165602319379405
+Mao rule,at or below 15%,1946,income_median,"Median income (realized, before tax)",98822.0,2901.657959941115
+Mao rule,at or below 15%,1946,wages_median,Median wages and salaries,59200.0,2371.521024085408
+Mao rule,at or below 15%,1946,inc_bottom40,In bottom 40% of all families by income,0.31248584269142676,0.010307234016091826
+Mao rule,at or below 15%,1946,inc_top20,In top 20% by income,0.22750090311029547,0.007790050252695365
+Mao rule,at or below 15%,1946,networth_median,Median net worth,368320.0,21136.7742746486
+Mao rule,at or below 15%,1946,nw_bottom50,In bottom half of all families by net worth,0.33211360905948445,0.010701514357793655
+Mao rule,at or below 15%,1946,nw_top10,In top 10% by net worth,0.08630946199774817,0.005316165680647961
+Mao rule,at or below 15%,1946,home_value_median,Median home value,350000.0,5213.29482880358
+Mao rule,at or below 15%,1946,home_equity_median,Median home equity,204000.0,6080.931569323478
+Mao rule,at or below 15%,1946,home_to_income,Median home value / income,3.4344425401154424,0.05236789275325322
+Mao rule,at or below 15%,1946,mortgage,Has a mortgage or home loan,0.6676565223985553,0.009231748757505725
+Mao rule,at or below 15%,1946,nir_median,Median net rental value of own home,3512.9031782337056,168.80165025411327
+Mao rule,at or below 15%,1946,nir_negative,Net rental value of own home below zero,0.23537563426862543,0.0087548261180379
+Mao rule,at or below 15%,1946,other_re,Owns other real estate,0.18588583159701122,0.008739733497222032
+Mao rule,at or below 15%,1946,business,Owns a business,0.14697998175051402,0.007364984113012502
+Mao rule,at or below 15%,1946,retirement,Has a retirement account,0.6325574961163203,0.01181979822772596
+Mao rule,at or below 15%,1946,income_low_year,Says 2024 income was unusually low,0.11239774399866316,0.006847897826842237
+Mao rule,at or below 15%,1946,income_high_year,Says 2024 income was unusually high,0.08849336401858135,0.0055011502430646845
+Mao rule,above 15%,976,pct_of_homeowners,Share of homeowners,0.1357411320348215,0.0058914081410449395
+Mao rule,above 15%,976,families_m,"Families, millions",12.011590767565377,
+Mao rule,above 15%,976,age_median,Median age of reference person,64.6,1.0084928653504044
+Mao rule,above 15%,976,age_u45,Under 45,0.131934124057531,0.015522063254150835
+Mao rule,above 15%,976,age_45_64,45-64,0.36678224984296115,0.022467999130561925
+Mao rule,above 15%,976,age_65p,65 or older,0.5012836260995078,0.022449959076358543
+Mao rule,above 15%,976,white,White non-Hispanic,0.8012036558694117,0.015763465530749504
+Mao rule,above 15%,976,black,Black non-Hispanic,0.027598344460220116,0.006430464491300308
+Mao rule,above 15%,976,hispanic,Hispanic,0.06395105457745115,0.009899449965518968
+Mao rule,above 15%,976,asian,Asian,0.07778032731997324,0.011929101796909997
+Mao rule,above 15%,976,other_race,Other or multiple races,0.029466617772943758,0.00790895625509109
+Mao rule,above 15%,976,ba_plus,Bachelor's degree or more,0.6523539241337988,0.023761356032123253
+Mao rule,above 15%,976,no_college,High school or less,0.14382038504697536,0.0160407060408995
+Mao rule,above 15%,976,couple,Couple,0.7458305976639396,0.023984418839510538
+Mao rule,above 15%,976,single_woman,Single woman,0.13882551759994338,0.016609318531282072
+Mao rule,above 15%,976,single_man,Single man,0.11534388473611701,0.01692799938641014
+Mao rule,above 15%,976,kids,Children at home,0.3315368606696204,0.021905347982865604
+Mao rule,above 15%,976,works_employee,Works for someone else,0.21805856100410245,0.018143487043604762
+Mao rule,above 15%,976,works_self,Self-employed or partner,0.33413296474135884,0.02130628629327132
+Mao rule,above 15%,976,retired,"Retired, disabled, or 65+ not working",0.4385011861016544,0.02142487314147671
+Mao rule,above 15%,976,not_working_u65,Other not working (under 65),0.00930728815288435,0.0059854817338901075
+Mao rule,above 15%,976,cls_worker,Mao class: worker,0.0,0.0
+Mao rule,above 15%,976,cls_middle,Mao class: middle peasant (incl. well-to-do),0.0,0.0
+Mao rule,above 15%,976,cls_poor,Mao class: poor peasant,0.0,0.0
+Mao rule,above 15%,976,cls_rich,Mao class: rich peasant,0.37008225134044787,0.022858483967852256
+Mao rule,above 15%,976,cls_top,Mao class: capitalist or landlord,0.34940370042136665,0.023339442554943874
+Mao rule,above 15%,976,cls_nonwork,Mao class: not working,0.28051404823818543,0.021612216925109496
+Mao rule,above 15%,976,income_median,"Median income (realized, before tax)",191600.0,12538.225218351081
+Mao rule,above 15%,976,wages_median,Median wages and salaries,0.0,2717.8034271586102
+Mao rule,above 15%,976,inc_bottom40,In bottom 40% of all families by income,0.10554480184367179,0.017069492740416112
+Mao rule,above 15%,976,inc_top20,In top 20% by income,0.5537407350720208,0.02573343292137944
+Mao rule,above 15%,976,networth_median,Median net worth,2788430.0,181054.91959582965
+Mao rule,above 15%,976,nw_bottom50,In bottom half of all families by net worth,0.0306349267013934,0.008713978957322288
+Mao rule,above 15%,976,nw_top10,In top 10% by net worth,0.5335593753886104,0.027485407183836366
+Mao rule,above 15%,976,home_value_median,Median home value,696400.0,39946.2902460423
+Mao rule,above 15%,976,home_equity_median,Median home equity,510200.0,35575.54593885532
+Mao rule,above 15%,976,home_to_income,Median home value / income,3.0556644555979044,0.08782202045994777
+Mao rule,above 15%,976,mortgage,Has a mortgage or home loan,0.470909152611532,0.022619779630197463
+Mao rule,above 15%,976,nir_median,Median net rental value of own home,11296.864987508063,897.008193848014
+Mao rule,above 15%,976,nir_negative,Net rental value of own home below zero,0.1163875312509017,0.014903605805178327
+Mao rule,above 15%,976,other_re,Owns other real estate,0.5396908598758694,0.022249923227488366
+Mao rule,above 15%,976,business,Owns a business,0.44854292571990595,0.023749345035044188
+Mao rule,above 15%,976,retirement,Has a retirement account,0.7421282560068387,0.023225907346816437
+Mao rule,above 15%,976,income_low_year,Says 2024 income was unusually low,0.058470847419017126,0.010297249562974625
+Mao rule,above 15%,976,income_high_year,Says 2024 income was unusually high,0.2130787389301457,0.01825576470700123
+Own home counted,at or below 15%,1518,pct_of_homeowners,Share of homeowners,0.6857819561897075,0.008999073890996313
+Own home counted,at or below 15%,1518,families_m,"Families, millions",60.684052403339834,
+Own home counted,at or below 15%,1518,age_median,Median age of reference person,53.0,0.4179397943097303
+Own home counted,at or below 15%,1518,age_u45,Under 45,0.3338466205557332,0.005383270352722497
+Own home counted,at or below 15%,1518,age_45_64,45-64,0.38658849241927934,0.007786175252048077
+Own home counted,at or below 15%,1518,age_65p,65 or older,0.2795648870249875,0.007013176729031057
+Own home counted,at or below 15%,1518,white,White non-Hispanic,0.6590346742287856,0.011535744234776412
+Own home counted,at or below 15%,1518,black,Black non-Hispanic,0.1183915410157375,0.007919636647518843
+Own home counted,at or below 15%,1518,hispanic,Hispanic,0.10105776007882858,0.007278375465155998
+Own home counted,at or below 15%,1518,asian,Asian,0.03992576864876364,0.004279429526101094
+Own home counted,at or below 15%,1518,other_race,Other or multiple races,0.08159025602788471,0.007237765169758736
+Own home counted,at or below 15%,1518,ba_plus,Bachelor's degree or more,0.4530157675828096,0.013132159083870184
+Own home counted,at or below 15%,1518,no_college,High school or less,0.2909575157235257,0.013524453223079136
+Own home counted,at or below 15%,1518,couple,Couple,0.673624984965895,0.013841548893922759
+Own home counted,at or below 15%,1518,single_woman,Single woman,0.20811783184510863,0.009189276783375996
+Own home counted,at or below 15%,1518,single_man,Single man,0.11825718318899651,0.008805697495728435
+Own home counted,at or below 15%,1518,kids,Children at home,0.44853852494558116,0.012044483584466033
+Own home counted,at or below 15%,1518,works_employee,Works for someone else,0.6449547360543215,0.008286439261464976
+Own home counted,at or below 15%,1518,works_self,Self-employed or partner,0.06914487057657985,0.005528283836306804
+Own home counted,at or below 15%,1518,retired,"Retired, disabled, or 65+ not working",0.2519350121249441,0.008644676646177067
+Own home counted,at or below 15%,1518,not_working_u65,Other not working (under 65),0.03396538124415451,0.003504821019972273
+Own home counted,at or below 15%,1518,cls_worker,Mao class: worker,0.6925718952268294,0.008593783648623694
+Own home counted,at or below 15%,1518,cls_middle,Mao class: middle peasant (incl. well-to-do),0.028876456803087876,0.003969809744639576
+Own home counted,at or below 15%,1518,cls_poor,Mao class: poor peasant,0.017386527789375397,0.002694535510645265
+Own home counted,at or below 15%,1518,cls_rich,Mao class: rich peasant,0.006904780803037434,0.002015862726917529
+Own home counted,at or below 15%,1518,cls_top,Mao class: capitalist or landlord,0.00035897862121095543,0.0007149874214088125
+Own home counted,at or below 15%,1518,cls_nonwork,Mao class: not working,0.25390136075645886,0.008632130721752665
+Own home counted,at or below 15%,1518,income_median,"Median income (realized, before tax)",107920.0,2783.059667253337
+Own home counted,at or below 15%,1518,wages_median,Median wages and salaries,81200.0,2397.9967774910547
+Own home counted,at or below 15%,1518,inc_bottom40,In bottom 40% of all families by income,0.2616589715721678,0.01157058318577613
+Own home counted,at or below 15%,1518,inc_top20,In top 20% by income,0.25298917641550656,0.009370843449729428
+Own home counted,at or below 15%,1518,networth_median,Median net worth,302018.0,13424.588819385448
+Own home counted,at or below 15%,1518,nw_bottom50,In bottom half of all families by net worth,0.387442823446998,0.012345095920505885
+Own home counted,at or below 15%,1518,nw_top10,In top 10% by net worth,0.06672680476642992,0.005247388986648038
+Own home counted,at or below 15%,1518,home_value_median,Median home value,337800.0,9359.440059986118
+Own home counted,at or below 15%,1518,home_equity_median,Median home equity,173200.0,6000.614275246954
+Own home counted,at or below 15%,1518,home_to_income,Median home value / income,2.9883540474580217,0.05640992669586982
+Own home counted,at or below 15%,1518,mortgage,Has a mortgage or home loan,0.7357472560988139,0.011711373576221784
+Own home counted,at or below 15%,1518,nir_median,Median net rental value of own home,2354.6138035752683,155.72376003780192
+Own home counted,at or below 15%,1518,nir_negative,Net rental value of own home below zero,0.28987363896470664,0.010453972067776155
+Own home counted,at or below 15%,1518,other_re,Owns other real estate,0.16973916492253727,0.009320892994835087
+Own home counted,at or below 15%,1518,business,Owns a business,0.12815094858753426,0.008466888111213988
+Own home counted,at or below 15%,1518,retirement,Has a retirement account,0.6621434058416501,0.013639775430309581
+Own home counted,at or below 15%,1518,income_low_year,Says 2024 income was unusually low,0.10301804637220995,0.007931402198787595
+Own home counted,at or below 15%,1518,income_high_year,Says 2024 income was unusually high,0.09944803528685461,0.0065086801439248375
+Own home counted,above 15%,1404,pct_of_homeowners,Share of homeowners,0.3142180438102925,0.008999073890996398
+Own home counted,above 15%,1404,families_m,"Families, millions",27.804816066929515,
+Own home counted,above 15%,1404,age_median,Median age of reference person,66.0,0.4666205833833022
+Own home counted,above 15%,1404,age_u45,Under 45,0.12460908643655841,0.008690948224696158
+Own home counted,above 15%,1404,age_45_64,45-64,0.3178476172138123,0.014080440808871112
+Own home counted,above 15%,1404,age_65p,65 or older,0.5575432963496294,0.01419657158581093
+Own home counted,above 15%,1404,white,White non-Hispanic,0.7548760641069424,0.013160908660077521
+Own home counted,above 15%,1404,black,Black non-Hispanic,0.05429026598297165,0.006579561225274672
+Own home counted,above 15%,1404,hispanic,Hispanic,0.07869652555760784,0.007603198923420012
+Own home counted,above 15%,1404,asian,Asian,0.05892486755927302,0.007424123722275108
+Own home counted,above 15%,1404,other_race,Other or multiple races,0.053212276793205115,0.0071293802067491155
+Own home counted,above 15%,1404,ba_plus,Bachelor's degree or more,0.4970145095102049,0.0163940660518585
+Own home counted,above 15%,1404,no_college,High school or less,0.24634706569189527,0.01519915444024838
+Own home counted,above 15%,1404,couple,Couple,0.6196116519250369,0.015079569622503177
+Own home counted,above 15%,1404,single_woman,Single woman,0.2497523476524643,0.013623165878549965
+Own home counted,above 15%,1404,single_man,Single man,0.13063600042249882,0.011782481479628954
+Own home counted,above 15%,1404,kids,Children at home,0.3211615512025586,0.015521914338093386
+Own home counted,above 15%,1404,works_employee,Works for someone else,0.21661123803630403,0.012374068202500095
+Own home counted,above 15%,1404,works_self,Self-employed or partner,0.27005628831667366,0.012650319520985583
+Own home counted,above 15%,1404,retired,"Retired, disabled, or 65+ not working",0.4997615887058557,0.01460032065657623
+Own home counted,above 15%,1404,not_working_u65,Other not working (under 65),0.013570884941166575,0.004020920658991719
+Own home counted,above 15%,1404,cls_worker,Mao class: worker,0.14144543865530262,0.010266750653306582
+Own home counted,above 15%,1404,cls_middle,Mao class: middle peasant (incl. well-to-do),0.1081981652961103,0.009572822743817695
+Own home counted,above 15%,1404,cls_poor,Mao class: poor peasant,0.02321396006605995,0.004884537200838324
+Own home counted,above 15%,1404,cls_rich,Mao class: rich peasant,0.1447941223256453,0.01114803446054387
+Own home counted,above 15%,1404,cls_top,Mao class: capitalist or landlord,0.15013101496664577,0.010570859693228763
+Own home counted,above 15%,1404,cls_nonwork,Mao class: not working,0.432217298690236,0.014618695901643003
+Own home counted,above 15%,1404,income_median,"Median income (realized, before tax)",101726.0,4206.993668106123
+Own home counted,above 15%,1404,wages_median,Median wages and salaries,0.0,0.0
+Own home counted,above 15%,1404,inc_bottom40,In bottom 40% of all families by income,0.3340497333268014,0.014895787792010746
+Own home counted,above 15%,1404,inc_top20,In top 20% by income,0.31279352222598844,0.01360071179275931
+Own home counted,above 15%,1404,networth_median,Median net worth,1174294.0,74545.05495332301
+Own home counted,above 15%,1404,nw_bottom50,In bottom half of all families by net worth,0.08108670505131572,0.010020050432715068
+Own home counted,above 15%,1404,nw_top10,In top 10% by net worth,0.3222268250865117,0.014768206906688541
+Own home counted,above 15%,1404,home_value_median,Median home value,500000.0,10874.800196573155
+Own home counted,above 15%,1404,home_equity_median,Median home equity,422200.0,17100.24265734913
+Own home counted,above 15%,1404,home_to_income,Median home value / income,5.502476971573367,0.32770971851734293
+Own home counted,above 15%,1404,mortgage,Has a mortgage or home loan,0.43404933790992806,0.016504015283605688
+Own home counted,above 15%,1404,nir_median,Median net rental value of own home,10042.241353734922,345.3976591030405
+Own home counted,above 15%,1404,nir_negative,Net rental value of own home below zero,0.06502868524999858,0.007386253330074031
+Own home counted,above 15%,1404,other_re,Owns other real estate,0.3739524842497827,0.014783221678947217
+Own home counted,above 15%,1404,business,Owns a business,0.318328508318083,0.014046938030476862
+Own home counted,above 15%,1404,retirement,Has a retirement account,0.6153588037808176,0.017272978888246925
+Own home counted,above 15%,1404,income_low_year,Says 2024 income was unusually low,0.10956216071739511,0.009309256982522112
+Own home counted,above 15%,1404,income_high_year,Says 2024 income was unusually high,0.11840116427623175,0.008893748616706257
+"Accrual, real",at or below 15%,793,pct_of_homeowners,Share of homeowners,0.39724604073722647,0.010709298237992852
+"Accrual, real",at or below 15%,793,families_m,"Families, millions",35.15184052199974,
+"Accrual, real",at or below 15%,793,age_median,Median age of reference person,50.0,0.7370635668511467
+"Accrual, real",at or below 15%,793,age_u45,Under 45,0.4081597761921289,0.012040757306411153
+"Accrual, real",at or below 15%,793,age_45_64,45-64,0.3412682823589719,0.011155484223983984
+"Accrual, real",at or below 15%,793,age_65p,65 or older,0.25057194144889927,0.013106621427271804
+"Accrual, real",at or below 15%,793,white,White non-Hispanic,0.6504808542840647,0.016461683803080118
+"Accrual, real",at or below 15%,793,black,Black non-Hispanic,0.13466001104849462,0.011725014164372442
+"Accrual, real",at or below 15%,793,hispanic,Hispanic,0.10780971260515874,0.00993097614413403
+"Accrual, real",at or below 15%,793,asian,Asian,0.028036110041601402,0.005070226881661828
+"Accrual, real",at or below 15%,793,other_race,Other or multiple races,0.07901331202068054,0.010127696549256004
+"Accrual, real",at or below 15%,793,ba_plus,Bachelor's degree or more,0.40666634332625157,0.018011342583543585
+"Accrual, real",at or below 15%,793,no_college,High school or less,0.33866253743607355,0.018086941679258384
+"Accrual, real",at or below 15%,793,couple,Couple,0.65117074094629,0.018040632312034906
+"Accrual, real",at or below 15%,793,single_woman,Single woman,0.22583222659004024,0.012754149890983302
+"Accrual, real",at or below 15%,793,single_man,Single man,0.1229970324636698,0.011795429680092215
+"Accrual, real",at or below 15%,793,kids,Children at home,0.44590912738245186,0.0174663295399934
+"Accrual, real",at or below 15%,793,works_employee,Works for someone else,0.7071557534599963,0.013142418909791887
+"Accrual, real",at or below 15%,793,works_self,Self-employed or partner,0.031695716636478036,0.005287263429233906
+"Accrual, real",at or below 15%,793,retired,"Retired, disabled, or 65+ not working",0.22686549112283338,0.014145431458281451
+"Accrual, real",at or below 15%,793,not_working_u65,Other not working (under 65),0.034283038780692235,0.00560081832611577
+"Accrual, real",at or below 15%,793,cls_worker,Mao class: worker,0.734998499188174,0.013780076902034958
+"Accrual, real",at or below 15%,793,cls_middle,Mao class: middle peasant (incl. well-to-do),0.011567845416837082,0.0023781812015876945
+"Accrual, real",at or below 15%,793,cls_poor,Mao class: poor peasant,0.014136340128114738,0.003639440873693061
+"Accrual, real",at or below 15%,793,cls_rich,Mao class: rich peasant,0.004367265383909367,0.0016184419132222617
+"Accrual, real",at or below 15%,793,cls_top,Mao class: capitalist or landlord,0.00968213138762717,0.003311672307123838
+"Accrual, real",at or below 15%,793,cls_nonwork,Mao class: not working,0.2252479184953377,0.013763423453353636
+"Accrual, real",at or below 15%,793,income_median,"Median income (realized, before tax)",105210.0,3440.505733718787
+"Accrual, real",at or below 15%,793,wages_median,Median wages and salaries,83000.0,3445.8335361329773
+"Accrual, real",at or below 15%,793,inc_bottom40,In bottom 40% of all families by income,0.2917638556369161,0.01753056144814029
+"Accrual, real",at or below 15%,793,inc_top20,In top 20% by income,0.2249024550677306,0.013847283710912574
+"Accrual, real",at or below 15%,793,networth_median,Median net worth,188970.0,9785.789908414887
+"Accrual, real",at or below 15%,793,nw_bottom50,In bottom half of all families by net worth,0.553854537307475,0.017243468663464306
+"Accrual, real",at or below 15%,793,nw_top10,In top 10% by net worth,0.01715737128809288,0.0036483780705375583
+"Accrual, real",at or below 15%,793,home_value_median,Median home value,270000.0,11758.070341259816
+"Accrual, real",at or below 15%,793,home_equity_median,Median home equity,119200.0,4456.307574015543
+"Accrual, real",at or below 15%,793,home_to_income,Median home value / income,2.3832859322218587,0.037817264435621493
+"Accrual, real",at or below 15%,793,mortgage,Has a mortgage or home loan,0.7038724867430047,0.01611190851063507
+"Accrual, real",at or below 15%,793,nir_median,Median net rental value of own home,883.5567101255725,184.5005867124524
+"Accrual, real",at or below 15%,793,nir_negative,Net rental value of own home below zero,0.4010963256127182,0.01793860379260917
+"Accrual, real",at or below 15%,793,other_re,Owns other real estate,0.09489146558835584,0.009938965430718358
+"Accrual, real",at or below 15%,793,business,Owns a business,0.08168861006897607,0.008599961186801862
+"Accrual, real",at or below 15%,793,retirement,Has a retirement account,0.5917396871816764,0.017540796228850384
+"Accrual, real",at or below 15%,793,income_low_year,Says 2024 income was unusually low,0.08689958649180321,0.010150925021198529
+"Accrual, real",at or below 15%,793,income_high_year,Says 2024 income was unusually high,0.13013110703361014,0.01195372901615463
+"Accrual, real",above 15%,2129,pct_of_homeowners,Share of homeowners,0.6027539592627735,0.010709298237992852
+"Accrual, real",above 15%,2129,families_m,"Families, millions",53.33702794826962,
+"Accrual, real",above 15%,2129,age_median,Median age of reference person,62.8,0.657506318637339
+"Accrual, real",above 15%,2129,age_u45,Under 45,0.17578801582107378,0.007459859458433638
+"Accrual, real",above 15%,2129,age_45_64,45-64,0.3806260042244104,0.008237638097823336
+"Accrual, real",above 15%,2129,age_65p,65 or older,0.44358597995451576,0.008323381535656834
+"Accrual, real",above 15%,2129,white,White non-Hispanic,0.7146210955938488,0.010196708775796282
+"Accrual, real",above 15%,2129,black,Black non-Hispanic,0.07425443522718206,0.005499950822402337
+"Accrual, real",above 15%,2129,hispanic,Hispanic,0.08496351478603995,0.0064295630671926274
+"Accrual, real",above 15%,2129,asian,Asian,0.05766391068569791,0.005057543719392793
+"Accrual, real",above 15%,2129,other_race,Other or multiple races,0.06849704370723128,0.006602829015105219
+"Accrual, real",above 15%,2129,ba_plus,Bachelor's degree or more,0.5064767972721822,0.013748959623766413
+"Accrual, real",above 15%,2129,no_college,High school or less,0.2362779230729362,0.01110264604606552
+"Accrual, real",above 15%,2129,couple,Couple,0.66025254392786,0.010646670893223293
+"Accrual, real",above 15%,2129,single_woman,Single woman,0.2181578087695037,0.008386076448171747
+"Accrual, real",above 15%,2129,single_man,Single man,0.12158964730263626,0.007722394526203326
+"Accrual, real",above 15%,2129,kids,Children at home,0.38383883848442324,0.012817048854501627
+"Accrual, real",above 15%,2129,works_employee,Works for someone else,0.3806654799414205,0.010324827688687825
+"Accrual, real",above 15%,2129,works_self,Self-employed or partner,0.1985530631389999,0.008706441751870716
+"Accrual, real",above 15%,2129,retired,"Retired, disabled, or 65+ not working",0.3976527238674149,0.010813308777855407
+"Accrual, real",above 15%,2129,not_working_u65,Other not working (under 65),0.023128733052164615,0.003914070940322272
+"Accrual, real",above 15%,2129,cls_worker,Mao class: worker,0.37729108150411317,0.010240891888234068
+"Accrual, real",above 15%,2129,cls_middle,Mao class: middle peasant (incl. well-to-do),0.08163628434791613,0.006329496705009577
+"Accrual, real",above 15%,2129,cls_poor,Mao class: poor peasant,0.022566533855175003,0.0031662724735285895
+"Accrual, real",above 15%,2129,cls_rich,Mao class: rich peasant,0.08047570750943436,0.006087569506740127
+"Accrual, real",above 15%,2129,cls_top,Mao class: capitalist or landlord,0.07228578747979403,0.004936504551476889
+"Accrual, real",above 15%,2129,cls_nonwork,Mao class: not working,0.3657446053035672,0.010422205370746179
+"Accrual, real",above 15%,2129,income_median,"Median income (realized, before tax)",107198.0,3614.551494723378
+"Accrual, real",above 15%,2129,wages_median,Median wages and salaries,25800.0,4777.410363580521
+"Accrual, real",above 15%,2129,inc_bottom40,In bottom 40% of all families by income,0.2795429857132408,0.010055856299646858
+"Accrual, real",above 15%,2129,inc_top20,In top 20% by income,0.3026633243032504,0.009067925653489942
+"Accrual, real",above 15%,2129,networth_median,Median net worth,905682.0,47278.856657425786
+"Accrual, real",above 15%,2129,nw_bottom50,In bottom half of all families by net worth,0.1180705208585926,0.008267779780227578
+"Accrual, real",above 15%,2129,nw_top10,In top 10% by net worth,0.23257064910329847,0.008323542249968412
+"Accrual, real",above 15%,2129,home_value_median,Median home value,482800.0,17991.012052438396
+"Accrual, real",above 15%,2129,home_equity_median,Median home equity,346800.0,9185.746323008325
+"Accrual, real",above 15%,2129,home_to_income,Median home value / income,4.536516270152265,0.12463576598108837
+"Accrual, real",above 15%,2129,mortgage,Has a mortgage or home loan,0.5994877021952632,0.010981531683256749
+"Accrual, real",above 15%,2129,nir_median,Median net rental value of own home,7579.060705362902,249.10278829689204
+"Accrual, real",above 15%,2129,nir_negative,Net rental value of own home below zero,0.09936780945802745,0.008135471611761409
+"Accrual, real",above 15%,2129,other_re,Owns other real estate,0.32551406583919207,0.011960725887003152
+"Accrual, real",above 15%,2129,business,Owns a business,0.2579170377332577,0.01061702692547197
+"Accrual, real",above 15%,2129,retirement,Has a retirement account,0.6841256931342953,0.012858120986301057
+"Accrual, real",above 15%,2129,income_low_year,Says 2024 income was unusually low,0.11707001295201085,0.007904739919193894
+"Accrual, real",above 15%,2129,income_high_year,Says 2024 income was unusually high,0.08910328983188893,0.006458173848105903
