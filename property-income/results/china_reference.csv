@@ -1,0 +1,31 @@
+period,measure,category,value,unit,source,note
+1950,households,Landlords,3.79,% of rural households,"Table 1 in Long Denggao and He Guoqing (2018), Dongnan Xueshu no. 4, reproducing '1949-1952 PRC economic archives: VII. The great victory of land reform'","Class shares estimated (tuisuan) from regional pre-reform class proportions applied to 1950 agricultural yearbook totals; marked 'for internal reference only'. Class refers to the three years before land reform."
+1950,households,Rich peasants,3.08,% of rural households,same,same
+1950,households,Middle peasants,29.20,% of rural households,same,same
+1950,households,Poor peasants and hired labourers,57.44,% of rural households,same,same
+1950,households,Others,6.49,% of rural households,same,same
+1950,population,Landlords,4.75,% of rural population,same,same
+1950,population,Rich peasants,4.66,% of rural population,same,same
+1950,population,Middle peasants,33.13,% of rural population,same,same
+1950,population,Poor peasants and hired labourers,52.37,% of rural population,same,same
+1950,population,Others,5.09,% of rural population,same,same
+1950,land,Landlords,38.26,% of cultivated land,same,same
+1950,land,Rich peasants,13.66,% of cultivated land,same,same
+1950,land,Middle peasants,30.94,% of cultivated land,same,same
+1950,land,Poor peasants and hired labourers,14.28,% of cultivated land,same,same
+1950,land,Others,2.86,% of cultivated land,same,same
+1950,land_per_person,Landlords,26.32,mu per person,same,same
+1950,land_per_person,Rich peasants,9.59,mu per person,same,same
+1950,land_per_person,Middle peasants,3.05,mu per person,same,same
+1950,land_per_person,Poor peasants and hired labourers,0.89,mu per person,same,same
+1950,land_per_person,Others,1.83,mu per person,same,same
+1947,households,Landlords and rich peasants,8,% of rural households (approximate),"Mao Zedong, 'The Present Situation and Our Tasks', 25 December 1947, Selected Works vol. IV","'generally only about 8 per cent (in terms of households), while their holdings usually amount to 70 to 80 per cent of all the land'"
+1947,land,Landlords and rich peasants,75,% of land (midpoint of 70-80),same,same
+1948,ceiling,Landlords and rich peasants,8,% of households / 10% of population,"Mao Zedong, 'Speech at a Conference of Cadres in the Shansi-Suiyuan Liberated Area', 1 April 1948, and 'Essential Points in Land Reform in the New Liberated Areas', 1948","Policy ceiling: 'the total scope of attack ... should generally not exceed about 8 per cent of the rural households or about 10 per cent of the rural population'"
+1950,land_revised,Landlords and rich peasants (south),30,% of land (plus or minus 5),"Long Denggao and He Guoqing (2018)","Authors' estimate from provincial land-reform censuses; about 20% in the north; Fujian 18%"
+1954,population,Former landlords and rich peasants,7.9,% of rural population after land reform,"National Bureau of Statistics (1980), from the 1954 survey of over 15,000 farm households in 23 provinces, as cited in Long and He (2018)",After redistribution
+1954,land,Former landlords and rich peasants,8.6,% of cultivated land after land reform,same,same
+2024,income_share,Wages,56.5,% of per-capita disposable income,"National Bureau of Statistics, 'Household income and consumption expenditure in 2024' (17 January 2025)",Household survey of about 160 thousand households
+2024,income_share,Net business income,16.7,% of per-capita disposable income,same,same
+2024,income_share,Net property income,8.3,% of per-capita disposable income,same,"Interest, dividends, net rents (including rents for contracted land rights) and the net imputed rent of owner-occupied homes; excludes gains on sale of assets"
+2024,income_share,Net transfer income,18.5,% of per-capita disposable income,same,Pensions and other transfers net of taxes and social contributions paid

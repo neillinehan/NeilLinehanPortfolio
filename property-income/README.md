@@ -9,6 +9,11 @@ numerator) and total income (the denominator) on the same concept.
 The full report, with charts and all tables, is [`report.html`](report.html). It is generated from the CSV
 files in [`results/`](results) by `build_report.py`.
 
+A companion page, [`comparison.html`](comparison.html) (built by `build_comparison.py`), sorts US families into
+the classes of Mao's 1933 and 1950 rules and compares them with China's rural classes in 1950, with Italy and Mexico,
+with the national accounts of about 40 countries, and with earlier US years. Its results are summarised
+[below](#maos-classes-china-other-countries-and-earlier-years-companion-page).
+
 ## Main results (Survey of Consumer Finances 2025, income year 2024)
 
 Share of the 135.0 million US families with more than 15% of income from property. Standard errors are in
@@ -47,6 +52,43 @@ What the numbers show:
 * **History (Piketty-Saez-Zucman national accounts).** Among working-age tax units the share above 15% fell from
   28.9% in 1962 to 13.5% in 2019. Counting pension-fund returns as they accrue, it fell from 30.2% to 20.3%.
 
+## Mao's classes, China, other countries and earlier years (companion page)
+
+**The labels.** In Mao's scheme the "rich middle class" is the *rich peasant*, the "well-to-do middle class" is the
+*well-to-do middle peasant*, and the "poor middle class" is the *poor peasant*. Only the top of the ladder is defined
+by a percentage of income: more than 15% from exploitation makes a rich peasant (25% in the 1950 rules), and living
+mainly (more than half) on it makes a landlord or capitalist. Middle peasant, poor peasant and worker are separated
+by what the family owns and whether it sells its labour, not by a percentage.
+
+**US families in 2024 (SCF 2025) and rural China in 1950**, % of families or households, standard errors in brackets:
+
+| Class | US 2024, families | China 1950, rural households |
+|---|---|---|
+| Capitalists and landlords (China: landlords) | 3.4 (0.2) | 3.8 |
+| Rich peasants | 3.8 (0.3) | 3.1 |
+| Middle peasants, including well-to-do | 5.7 (0.4) | 29.2 |
+| Poor peasants (China: with hired labourers) | 1.7 (0.2) | 57.4 |
+| Workers | 55.2 (0.6) | (counted with poor peasants) |
+| Not working (US) / others (China) | 30.2 (0.6) | 6.5 |
+
+* **The top is of similar size; the base is not.** Capitalists, landlords and rich peasants are 7.2% of US families
+  (4.9% to 8.0% across 13 readings of the rules; 6.1% under all three 1950 rules) and were 6.9% of Chinese rural
+  households. Below them, China had peasants working their own or rented land; the US has wage workers, who are
+  80.8% of working families.
+* **Ownership is concentrated in both.** The US top classes hold 69% of family business assets and investment
+  property and 44.5% of net worth. The official 1950 estimate gives Chinese landlords and rich peasants 51.9% of
+  cultivated land; research using provincial land-reform records puts it nearer 30% in the south and 20% in the north.
+* **Earlier US years (distributional national accounts, no hours or hired workers).** Tax units above 15% of income
+  from property were 18.2% in 1962, peaked at 21.8% in 1984 and fell to 8.7% in 2019; those living mainly on
+  property fell from 4.7% to 2.1%, while their share of all property income rose from 56% to 72%.
+* **Other countries.** On a cash definition that the Italian and Mexican surveys also allow (rent, interest and
+  dividends), 5.9% of US households were above 15% in 2024, 3.6% in Italy (2022) and 4.7% in Mexico (2024). In the
+  national accounts, property income received is 18.7% of US household income from work and property (2024),
+  against 7.2% in China (2023); employees are 94% of US employment and 62% of Chinese (ILO, 2024).
+* **Caveats.** China's 1950 shares are an official estimate made during land reform, under a policy ceiling of about
+  8% of households for landlords and rich peasants, and classify by three years against the SCF's one. The
+  translation of Mao's labour and ownership tests into survey questions involves choices, which the 13 readings vary.
+
 ## Method in brief
 
 * **Five layers of property income:** (a) realized cash income, (b) realized capital gains, (c) the imputed
@@ -80,6 +122,14 @@ Download the data (about 3 GB):
 | ACS 2024 1-year PUMS | `csv_hus.zip`, `csv_pus.zip` | https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/ |
 | Distributional National Accounts | `PSZ2022Dinafiles.zip` | https://gabriel-zucman.eu/usdina/ |
 | BEA national accounts | `NipaDataA.txt`, `SeriesRegister.txt` | https://apps.bea.gov/national/Release/TXT/ |
+| OECD national accounts, table 14 (companion page) | households (S14) and households with non-profit institutions (S1M), 1970 onward, saved as `oecd_t14.csv` | `https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1/A..S14+S1M.S1.C+D.D1+D11+B2N+B3N+B2G+B3G+B2A3G+B2A3N+D4+D41+D42+D43+D44+D45+B5N+B5G+B6N+B6G+P51C+D5+D61+D62+D63+D7...XDC....?startPeriod=1970` with header `Accept: application/vnd.sdmx.data+csv; charset=utf-8` |
+| ILO modelled estimates, employment by status (companion page) | saved as `ilo_status.csv` | `https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_STE_NB_A&format=.csv` |
+| Bank of Italy SHIW, historical archive 1977-2022 (companion page) | `storico_stata.zip` (unzipped: `STATA/rfam.dta`, `peso.dta`, `comp.dta`) | https://statistiche.bancaditalia.it/api/documents/getContent/269 |
+| INEGI ENIGH household summaries (companion page) | `enigh{2016,2020,2022,2024}_ns_concentradohogar_csv.zip` | `https://www.inegi.org.mx/contenidos/programas/enigh/nc/<year>/microdatos/enigh<year>_ns_concentradohogar_csv.zip` |
+
+China's figures in `results/china_reference.csv` are typed in from the sources named in each row: the 1950 class
+estimate reproduced by Long Denggao and He Guoqing (2018) from the 1949-1952 economic archives, Mao's 1947 and 1948
+texts, the 1954 farm-household survey, and the National Bureau of Statistics' 2024 household income release.
 
 Then run, from this folder (Python 3 with pandas, numpy, scipy and pyarrow):
 
@@ -102,7 +152,27 @@ python bea_tables.py DATA/bea --benchmarks results/bea_benchmarks.csv 2024
 
 # Report
 python build_report.py results report.html --standalone
+
+# Companion page: Mao's classes in the SCF and in the distributional national accounts
+python mao_classes.py work/scf2025_family.parquet DATA/p25_rw1.dta results 2024 main
+python mao_classes.py work/scf2022_family.parquet DATA/p22_rw1.dta results 2021 scf2022
+python dina_classes.py DATA/dina results/dina_classes.csv
+
+# Companion page: other countries (national accounts, employment status, matched survey definitions)
+python international_macro.py DATA/oecd_t14.csv DATA/ilo_status.csv DATA/bea results
+python matched_definitions.py work/scf2025_family.parquet 2024 results/matched_usa_2024.csv
+python matched_definitions.py work/scf2022_family.parquet 2021 results/matched_usa_2021.csv
+python shiw_analysis.py DATA/shiw/STATA results/matched_ita.csv
+python enigh_analysis.py results/matched_mex.csv 2016=DATA/enigh2016/concentradohogar.csv \
+    2020=DATA/enigh2020/concentradohogar.csv 2022=DATA/enigh2022/concentradohogar.csv \
+    2024=DATA/enigh2024/concentradohogar.csv
+
+# Companion page
+python build_comparison.py results comparison.html --standalone
 ```
+
+The two pages link to each other. Without `--standalone`, `build_report.py` and `build_comparison.py` write the page
+body only, for publishing; `--compare-url=` and `--report-url=` then set the address of the other page.
 
 ## Files
 
@@ -119,6 +189,14 @@ python build_report.py results report.html --standalone
 | `dina_analysis.py` | 1962-2019 shares from the distributional national accounts |
 | `bea_tables.py` | Reads BEA national-accounts tables |
 | `build_report.py` | Builds `report.html` from `results/` |
+| `mao_classes.py` | Sorts SCF families into Mao's classes (exploitation share, labour test, own account or wage work) under 13 readings of the 1933 and 1950 rules, with replicate-weight standard errors |
+| `dina_classes.py` | The same classes from income composition alone, in the distributional national accounts, 1962-2019 |
+| `international_macro.py` | Household property income in the OECD national accounts, employment status from the ILO, and US personal income by type from the BEA |
+| `matched_definitions.py` | Five definitions of property income that the SCF, the Italian SHIW and the Mexican ENIGH can all compute (US side) |
+| `shiw_analysis.py` | The five definitions for Italy, 1987-2022 |
+| `enigh_analysis.py` | The five definitions for Mexico, 2016-2024 |
+| `report_style.py` | Colours, type, table styles and number formats shared by both pages |
+| `build_comparison.py` | Builds `comparison.html` from `results/` |
 
 ## Limitations
 
@@ -131,3 +209,12 @@ python build_report.py results report.html --standalone
   to it: 19.0% to 29.2% for B1.
 * The ACS records no capital gains and underreports property income.
 * The 2019 DINA file is the 2017 file with incomes and weights rescaled, so 2019 is not an independent observation.
+* Companion page: China's 1950 class shares are an official estimate made during land reform, by applying regional
+  class proportions to national farm totals, at a time when policy limited the landlords and rich peasants to be
+  targeted to about 8% of rural households; they are not independent measurements. The US and Chinese units differ
+  (families over one year; rural households over three years), and so do the assets (land then; businesses, shares
+  and pension funds now).
+* Companion page: the distributional national accounts record no hours of work or hired workers, so their classes
+  use income composition only. The Italian survey estimates financial income from holdings at average yields, so its
+  series moves with interest rates. Survey coverage of property income was not checked against the national
+  accounts for Italy or Mexico.

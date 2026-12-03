@@ -1,0 +1,73 @@
+class,band,pct_of_all_families,pct_within_class
+capitalist_employer,None or negative,0.0,0.0
+capitalist_employer,0-5%,0.0,0.0
+capitalist_employer,5-15%,0.0,0.0
+capitalist_employer,15-25%,0.0,0.0
+capitalist_employer,25-50%,0.0,0.0
+capitalist_employer,Over 50%,0.010323231653751212,1.0
+capitalist_financial,None or negative,0.0,0.0
+capitalist_financial,0-5%,0.0,0.0
+capitalist_financial,5-15%,0.0,0.0
+capitalist_financial,15-25%,0.0,0.0
+capitalist_financial,25-50%,0.0,0.0
+capitalist_financial,Over 50%,0.017761098572849295,1.0
+landlord,None or negative,0.0,0.0
+landlord,0-5%,0.0,0.0
+landlord,5-15%,0.0,0.0
+landlord,15-25%,0.0,0.0
+landlord,25-50%,0.0,0.0
+landlord,Over 50%,0.006364704101979099,1.0
+rich_peasant,None or negative,0.0,0.0
+rich_peasant,0-5%,0.0,0.0
+rich_peasant,5-15%,0.0,0.0
+rich_peasant,15-25%,0.015129278017903886,0.3999599002659018
+rich_peasant,25-50%,0.022673052060834552,0.6000400997340982
+rich_peasant,Over 50%,0.0,0.0
+nonwork_above,None or negative,0.0,0.0
+nonwork_above,0-5%,0.0,0.0
+nonwork_above,5-15%,0.0,0.0
+nonwork_above,15-25%,0.013168415202501582,0.4687613779482149
+nonwork_above,25-50%,0.01490613612791491,0.5312386220517851
+nonwork_above,Over 50%,0.0,0.0
+wtd_middle,None or negative,0.0,0.0
+wtd_middle,0-5%,0.009180243892081557,0.6015758175273214
+wtd_middle,5-15%,0.0060948636944181765,0.39842418247267875
+wtd_middle,15-25%,0.0,0.0
+wtd_middle,25-50%,0.0,0.0
+wtd_middle,Over 50%,0.0,0.0
+middle,None or negative,0.04132755834924384,1.0
+middle,0-5%,0.0,0.0
+middle,5-15%,0.0,0.0
+middle,15-25%,0.0,0.0
+middle,25-50%,0.0,0.0
+middle,Over 50%,0.0,0.0
+poor,None or negative,0.00886277748135072,0.5147372846796386
+poor,0-5%,0.006059527609045912,0.3519432248134932
+poor,5-15%,0.0022925036472281257,0.1333194905068682
+poor,15-25%,0.0,0.0
+poor,25-50%,0.0,0.0
+poor,Over 50%,0.0,0.0
+worker,None or negative,0.4153074491836515,0.7523183392174704
+worker,0-5%,0.1015322896932919,0.18392785259951094
+worker,5-15%,0.035194169855440396,0.06375380818301878
+worker,15-25%,0.0,0.0
+worker,25-50%,0.0,0.0
+worker,Over 50%,0.0,0.0
+retired,None or negative,0.11974115342740425,0.6622730773539338
+retired,0-5%,0.03777695820179986,0.20893456634642815
+retired,5-15%,0.023286738344194924,0.12879235629963798
+retired,15-25%,0.0,0.0
+retired,25-50%,0.0,0.0
+retired,Over 50%,0.0,0.0
+other_nonwork,None or negative,0.08518327339073685,0.9157653208709415
+other_nonwork,0-5%,0.004894835303089821,0.0526191325801756
+other_nonwork,5-15%,0.002939742189287646,0.03161554654888297
+other_nonwork,15-25%,0.0,0.0
+other_nonwork,25-50%,0.0,0.0
+other_nonwork,Over 50%,0.0,0.0
+ALL,None or negative,0.6704222118323873,0.6704222118323873
+ALL,0-5%,0.15944385469930902,0.15944385469930902
+ALL,5-15%,0.06980801773056927,0.06980801773056927
+ALL,15-25%,0.028297693220405467,0.028297693220405467
+ALL,25-50%,0.03757918818874947,0.03757918818874947
+ALL,Over 50%,0.034449034328579604,0.034449034328579604

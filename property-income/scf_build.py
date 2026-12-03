@@ -28,6 +28,7 @@ x3401 x3410 x3414 x3454 x3418 x3422 x3430
 x1729 x1730 x1829 x1830 x2009 x2010 x2019 x2020
 x805 x905 x1005 x816 x916 x1016 x1103 x1108 x1111 x1114 x1119 x1122 x1125 x1130 x1133
 x721 x722
+x4100 x4110 x4111 x4700 x4706 x4710 x4711 x708 x709
 """.split()
 
 SUMMARY_VARS = """
@@ -205,6 +206,20 @@ def build(full_path, summary_path, year=2024):
     out["debt"] = df.debt
     out["fin_assets"] = df.fin
     out["unrealized_kg_stock"] = df.kgtotal   # accumulated unrealized gains (value minus basis)
+
+    # ------------------------------------------------------------------
+    # Work of the respondent (r_) and spouse or partner (s_), used for
+    # Mao's labour tests: status (X4100/X4700: 11-17 working, 50 retired,
+    # 52 disabled, 90 unpaid family worker), main job type (X4106/X4706:
+    # 1 works for someone else, 2 self-employed, partnership or contractor)
+    # and hours in a normal year (hours per week x weeks per year).
+    # ------------------------------------------------------------------
+    for p, (st, job, hrs, wks) in {"r": ("x4100", "x4106", "x4110", "x4111"),
+                                   "s": ("x4700", "x4706", "x4710", "x4711")}.items():
+        out[f"{p}_status"] = df[st]
+        out[f"{p}_job"] = df[job]
+        out[f"{p}_hours_year"] = df[hrs].clip(lower=0) * df[wks].clip(lower=0)
+    out["rent_paid"] = annual_from_freq(zero_codes(df.x708, [-1]), df.x709)
 
     # demographics
     for c in ["hhsex", "age", "agecl", "educ", "edcl", "married", "kids", "lf", "racecl4",
