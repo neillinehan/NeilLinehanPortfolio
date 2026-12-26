@@ -3,7 +3,9 @@
 // A browser does not let one website read another. (Without that rule, any page
 // you opened could read your e-mail.) So for most pages this reader has to ask
 // a service to fetch the page and send back its text. The service sees the
-// address of the page and nothing else: not your notes, files or place.
+// address of the page and, like any website you visit, your phone's address on
+// the internet and the kind of browser you use. It isn't told where this app
+// lives (see ask.js), and gets none of your texts or places.
 //
 // These are public services that someone else runs. If one closes or changes,
 // this list is the only thing to edit. They are tried from the top.
@@ -25,6 +27,7 @@ const DIRECT = [
   [/^(https:\/\/(?:[\w-]+\.github\.io|raw\.githubusercontent\.com)\/.*)/, readSame],
 ];
 
+import { ask } from './ask.js';
 import { tidy, plainToBlocks } from './text.js';
 import { htmlToBlocks, markdownToBlocks, pageToBlocks } from './html.js';
 
@@ -40,7 +43,7 @@ export function cleanAddress(address) {
 }
 
 async function get(url, seconds) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(seconds * 1000), referrerPolicy: 'no-referrer', credentials: 'omit' });
+  const response = await ask(url, seconds);
   if (response.ok) return response;
   const reason = (await response.text().catch(() => '')).slice(0, 200);
   throw Object.assign(new Error(`answered ${response.status} ${reason}`), { missing: /\b(?:404|410)\b/.test(reason) });

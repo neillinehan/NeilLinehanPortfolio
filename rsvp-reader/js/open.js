@@ -3,6 +3,7 @@
 
 import { decode, plainToBlocks, titleFrom, contents, tidy } from './text.js';
 import { cleanAddress, readAddress } from './web.js';
+import { ask } from './ask.js';
 
 const FIRST_CHAPTER = /^\W*(?:chapter|book|part|prologue|act|canto|letter)\b|^(?:1|i|one)\b[.:]?(?:\s|$)/i;
 const ADDRESS = /https?:\/\/[^\s<>"“”]+/gi;
@@ -61,7 +62,7 @@ export async function openAddress(address, name = '') {
   if (/\.(?:pdf|epub|docx|txt|md)$/i.test(new URL(url).pathname)) {
     // These services read web pages, not files, so the only hope is the site itself.
     let response;
-    try { response = await fetch(url, { signal: AbortSignal.timeout(30000), referrerPolicy: 'no-referrer', credentials: 'omit' }); } catch { /* not allowed */ }
+    try { response = await ask(url, 30); } catch { /* not allowed */ }
     if (!response?.ok) throw new Error(`${new URL(url).hostname} doesn’t let other apps fetch this file. Download it first, then open it here.`);
     const blob = await response.blob();
     const doc = await openFile(new File([blob], decodeURIComponent(new URL(url).pathname.split('/').pop()), { type: blob.type }));

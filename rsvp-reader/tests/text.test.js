@@ -4,6 +4,15 @@ import { tidy, decode, plainToBlocks, titleFrom, contents } from '../js/text.js'
 import { sortText } from '../js/open.js';
 import { cleanAddress, readAddress } from '../js/web.js';
 
+// Node has no browser workers. This stand-in runs the same program in place.
+globalThis.Worker = class {
+  constructor(url) {
+    const inside = new Function('postMessage', `let onmessage; ${decodeURIComponent(url.slice(url.indexOf(',') + 1))}; return onmessage;`);
+    const receive = inside((data) => this.onmessage({ data }));
+    this.postMessage = (data) => receive({ data });
+  }
+};
+
 const texts = (s) => plainToBlocks(s).map((b) => b.text);
 
 test('invisible characters go, line breaks stay', () => {

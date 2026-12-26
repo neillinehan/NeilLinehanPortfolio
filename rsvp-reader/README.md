@@ -43,7 +43,9 @@ With a keyboard: hold the space bar to read, use the arrow keys to move and to c
 
 Your texts, places and settings stay in the browser's storage on your phone.
 
-Browsers don't let one website read another. So when you open a link, its address goes to a public service that fetches the page: [defuddle.md](https://defuddle.md), or if that fails [microlink.io](https://microlink.io), then [r.jina.ai](https://jina.ai/reader). Other people run these, and they limit how many pages you can open for free. Don't open a link that is itself a secret, such as a private document's sharing link.
+Browsers don't let one website read another. So when you open a link, its address goes to a public service that fetches the page: [defuddle.md](https://defuddle.md), or if that fails [microlink.io](https://microlink.io), then [r.jina.ai](https://jina.ai/reader). Other people run these, and they limit how many pages you can open for free.
+
+Such a service sees the address of the page and, like any website you visit, your phone's address on the internet and the kind of browser you use. It isn't told where this app is hosted, because that address can contain a name. Don't open a link that is itself a secret, such as a private document's sharing link. Pasting text or opening a file sends nothing.
 
 Wikipedia, Bluesky, Mastodon and pages hosted on GitHub are read directly. A service is only asked if that fails.
 
@@ -54,6 +56,7 @@ Wikipedia, Bluesky, Mastodon and pages hosted on GitHub are read directly. A ser
 - `js/reader.js`: the reading screen and its touch controls
 - `js/words.js`: splits text into words, and decides where pauses and jumps go
 - `js/pace.js`: when the next word appears, and how a slide changes the speed
+- `js/ask.js`: asks other sites for pages without telling them where this app is hosted
 - `js/open.js`: works out what it has been given, then uses `web.js`, `pdftext.js`, `book.js`, `zip.js`, `html.js` or `text.js` to read it
 - `js/store.js`: keeps texts and settings on the phone
 - `sw.js`: makes the app work without a connection, and receives what other apps share

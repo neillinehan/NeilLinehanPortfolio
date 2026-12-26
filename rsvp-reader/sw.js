@@ -8,7 +8,7 @@ import { putInInbox } from './js/store.js';
 export const FILES = [
   './', 'style.css', 'manifest.webmanifest', 'fonts/latin.woff2', 'fonts/latin-ext.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'js/app.js', 'js/book.js', 'js/html.js', 'js/open.js', 'js/pace.js', 'js/pdftext.js', 'js/practice.js',
+  'js/app.js', 'js/ask.js', 'js/book.js', 'js/html.js', 'js/open.js', 'js/pace.js', 'js/pdftext.js', 'js/practice.js',
   'js/reader.js', 'js/store.js', 'js/text.js', 'js/web.js', 'js/words.js', 'js/zip.js',
   'vendor/marked-18.4.4.js', 'vendor/pdfjs-6.5.438.js', 'vendor/pdfjs-6.5.438.worker.js', 'vendor/readability-0.6.0.js',
 ];
