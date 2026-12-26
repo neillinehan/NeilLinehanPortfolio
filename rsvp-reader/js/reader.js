@@ -103,7 +103,7 @@ function around() {
 // ---- The full text ----------------------------------------------------------
 //
 // Only the part of the text around you is on the page. More is added as you
-// scroll towards either end of it. With a whole novel there at once, every
+// scroll toward either end of it. With a whole novel there at once, every
 // change of view would take a second or more on a phone.
 
 const STRETCH = 14000; // how much text to add at a time, in characters

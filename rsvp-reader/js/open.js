@@ -12,12 +12,12 @@ function finish(doc) {
   if (!blocks.some((b) => /[\p{L}\p{N}]/u.test(b.text))) throw new Error('There are no words in this to read.');
   const title = tidy(doc.title || '').replace(/\n/g, ' ') || titleFrom(blocks);
   const toc = contents(blocks, doc.toc);
-  // Open a book at its first chapter, not at the title page or the licence.
+  // Open a book at its first chapter, not at the title page or the license.
   const begin = doc.begin ?? (doc.kind === 'Book' ? toc.find((e) => FIRST_CHAPTER.test(e.title))?.block : 0) ?? 0;
   return { by: '', ...doc, title, blocks, toc, begin };
 }
 
-/** Files are recognised by what is in them; names and types given by other apps are often wrong. */
+/** Files are recognized by what is in them; names and types given by other apps are often wrong. */
 export async function openFile(file, onProgress) {
   const start = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
   const magic = String.fromCharCode(...start.slice(0, 8));

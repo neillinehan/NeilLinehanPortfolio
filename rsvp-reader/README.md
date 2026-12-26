@@ -57,7 +57,7 @@ Wikipedia, Bluesky, Mastodon and pages hosted on GitHub are read directly. A ser
 - `js/open.js`: works out what it has been given, then uses `web.js`, `pdftext.js`, `book.js`, `zip.js`, `html.js` or `text.js` to read it
 - `js/store.js`: keeps texts and settings on the phone
 - `sw.js`: makes the app work without a connection, and receives what other apps share
-- `vendor/`, `fonts/`, `icons/`: other people's code and typeface, with their licences, and the app's icons
+- `vendor/`, `fonts/`, `icons/`: other people's code and typeface, with their licenses, and the app's icons
 
 ## Changing it
 

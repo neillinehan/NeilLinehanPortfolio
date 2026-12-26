@@ -65,7 +65,7 @@ const NONE = 0, COMMA = 1, CLAUSE = 2, SENTENCE = 3, PARAGRAPH = 4;
 // Extra time after a word, in units of one average word.
 const PAUSE = [0, 0.35, 0.55, 0.9, 1.4];
 
-// A full stop after these does not end a sentence.
+// A period after these does not end a sentence.
 const NEVER_ENDS = new Set(('mr mrs ms mx dr prof st mt gen col sgt capt lt cmdr rev hon gov sen rep pres ' +
   'vs e.g i.e cf viz fig figs eq no nos vol vols pp p ch sec ed eds trans approx ca c').split(' '));
 // After these it depends on whether the next word starts with a capital.
@@ -238,7 +238,7 @@ export function shownText(word) {
 
 /**
  * Splits a word around the letter the eye should rest on: a little left of the
- * middle, which is where readers' eyes land on a word when they recognise it
+ * middle, which is where readers' eyes land on a word when they recognize it
  * fastest. Every word is lined up on that letter, so the eye can stay still.
  */
 export function splitAtFocus(word) {

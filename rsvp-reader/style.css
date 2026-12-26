@@ -1,4 +1,4 @@
-/* One accent colour with one meaning. Red always marks where you are: the letter
+/* One accent color with one meaning. Red always marks where you are: the letter
    to look at, the marked word in the full text, and progress through a document. */
 
 @font-face { font-family: Reader; src: url(fonts/latin-ext.woff2); font-weight: 200 800; font-display: swap;

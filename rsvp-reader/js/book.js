@@ -45,7 +45,7 @@ export async function readEpub(zip, onProgress = () => {}) {
     const locked = byName(parseXml(decode(await zip.read('META-INF/encryption.xml'))), 'CipherReference')
       .map((el) => decodeURIComponent(el.getAttribute('URI') ?? ''));
     if (order.some((path) => locked.includes(path))) {
-      throw new Error('This book is copy-protected. Only the shop’s own app can open it.');
+      throw new Error('This book is copy-protected. Only the store’s own app can open it.');
     }
   }
 

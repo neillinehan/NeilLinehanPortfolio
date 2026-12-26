@@ -119,7 +119,7 @@ export function htmlToBlocks(root, mark) {
   return blocks;
 }
 
-/** Finds the article in a whole web page and leaves out menus, adverts and footers. */
+/** Finds the article in a whole web page and leaves out menus, ads and footers. */
 export async function pageToBlocks(html, address) {
   const page = new DOMParser().parseFromString(html, 'text/html');
   const name = page.querySelector('meta[property="og:title"]')?.content || page.title;
