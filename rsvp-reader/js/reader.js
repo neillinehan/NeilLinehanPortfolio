@@ -345,13 +345,14 @@ const WOBBLE = 14;      // px a finger may move and still be a tap or a hold; fr
 
 const slide = new SpeedSlide();
 let touch = null;       // the finger that is down
+let late;               // see pointerup
 
 root.addEventListener('pointerdown', (e) => {
-  if (touch || !e.isPrimary || e.button || e.target.closest('.top, #scrub')) return;
+  if (touch || !e.isPrimary || e.button || e.target.closest('#scrub')) return;
   touch = { id: e.pointerId, target: e.target, since: e.timeStamp, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
   // Touching the page while it's still gliding is meant to stop it, nothing more.
   touch.moved = page.contains(e.target) && performance.now() - scrolledAt < 120;
-  if (!touch.moved) touch.timer = setTimeout(hold, HOLD[view]);
+  if (!touch.moved && !e.target.closest('.top')) touch.timer = setTimeout(hold, HOLD[view]);
 });
 
 function hold() {
@@ -394,6 +395,9 @@ root.addEventListener('pointerup', (e) => {
     return;
   }
   const button = target.closest('button');
+  // The buttons at the top wait for the browser's own click. While the page glides, the browser takes
+  // a tap to mean "stop gliding" and sends no click; then this presses the button instead.
+  if (button?.closest('.top')) { late = setTimeout(() => button.click(), 80); return; }
   if (button) { button.click(); return; }
   if (view === 'word') { if (stage.contains(target)) step(x < innerWidth / 2 ? -1 : 1); return; }
   const word = wordUnder(x, y);
@@ -410,15 +414,17 @@ function cancel() {
 root.addEventListener('pointercancel', (e) => { if (e.pointerId === touch?.id) cancel(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancel(); stop(); } });
 
-// Once a hold has begun, the page must not scroll under it.
-root.addEventListener('touchmove', (e) => { if (touch?.held && e.cancelable) e.preventDefault(); }, { passive: false });
+// Once a hold has begun, the page must not scroll under it. In the one-word view there is nothing to scroll at all,
+// but unless the browser is told so, it still acts as if a quick swipe had set something gliding, and ignores the next tap.
+root.addEventListener('touchmove', (e) => { if ((touch?.held || view === 'word') && e.cancelable) e.preventDefault(); }, { passive: false });
 // A long press normally opens a menu.
 root.addEventListener('contextmenu', (e) => e.preventDefault());
 // Taps are dealt with above, as the finger lifts. The browser's own click would come on top of that, even after
 // a hold, so it's ignored. (Just after a quick slide it wouldn't come at all.) Clicks made with a keyboard or a
 // screen reader have no pointer type, and go through.
 root.addEventListener('click', (e) => {
-  if (e.isTrusted && e.pointerType && !e.target.closest('.top, #scrub')) { e.stopPropagation(); e.preventDefault(); }
+  if (e.target.closest('.top, #scrub')) clearTimeout(late);
+  else if (e.isTrusted && e.pointerType) { e.stopPropagation(); e.preventDefault(); }
 }, true);
 
 $('back').addEventListener('click', () => step(-1));
