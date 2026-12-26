@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { tidy, decode, plainToBlocks, titleFrom, contents } from '../js/text.js';
 import { sortText } from '../js/open.js';
-import { cleanAddress } from '../js/web.js';
+import { cleanAddress, readAddress } from '../js/web.js';
 
 const texts = (s) => plainToBlocks(s).map((b) => b.text);
 
@@ -67,4 +67,26 @@ test('tracking codes are removed from addresses, real parameters are not', () =>
   assert.equal(cleanAddress('https://a.com/p?id=7&utm_source=x&fbclid=123#top'), 'https://a.com/p?id=7');
   assert.equal(cleanAddress('https://x.com/u/status/20?s=20&t=abc'), 'https://x.com/u/status/20');
   assert.equal(cleanAddress('https://a.com/video?t=90&s=1'), 'https://a.com/video?t=90&s=1');
+});
+
+test('a Bluesky thread is read straight from Bluesky, without other people’s replies', async (t) => {
+  const post = (did, text, replies = [], embed) => ({ post: { author: { did, handle: `${did}.example`, displayName: did === 'ann' ? 'Ann' : '' }, record: { text }, embed }, replies });
+  const thread = post('ann', 'First post.\n\nSecond paragraph.', [
+    post('bob', 'A reply by someone else.'),
+    post('ann', 'It goes on here.', [], { record: { author: { handle: 'cy.example' }, value: { text: 'Quoted words.' } } }),
+  ]);
+  const asked = [];
+  t.mock.method(globalThis, 'fetch', async (url) => { asked.push(new URL(url)); return new Response(JSON.stringify({ thread })); });
+  const page = await readAddress('https://bsky.app/profile/ann.example/post/3abc');
+  assert.deepEqual(page.blocks.map((b) => b.text), ['First post.', 'Second paragraph.', 'It goes on here.', 'cy.example: Quoted words.']);
+  assert.equal(page.by, 'Ann');
+  assert.deepEqual(asked.map((url) => url.hostname), ['public.api.bsky.app']);
+  assert.equal(asked[0].searchParams.get('uri'), 'at://ann.example/app.bsky.feed.post/3abc');
+});
+
+test('posts meant only for people who are signed in stay that way', async (t) => {
+  const thread = { post: { author: { did: 'ann', labels: [{ val: '!no-unauthenticated' }] }, record: { text: 'Private-ish.' } } };
+  const asked = t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({ thread })));
+  await assert.rejects(readAddress('https://bsky.app/profile/ann.example/post/3abc'), /signed in/);
+  assert.equal(asked.mock.callCount(), 1); // no service is asked instead
 });

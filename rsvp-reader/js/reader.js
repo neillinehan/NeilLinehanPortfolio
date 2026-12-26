@@ -28,7 +28,7 @@ const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 
 export function start(callbacks) { app = callbacks; }
 
-/** Puts a document on the screen, at its saved place. */
+/** Puts a document on the screen, at its saved place. Returns what your list shows about it. */
 export function open({ title, by, blocks, toc, place }) {
   stop();
   doc = buildWords(blocks);
@@ -38,6 +38,7 @@ export function open({ title, by, blocks, toc, place }) {
   startPage(title, by);
   fillContents(toc);
   resize();
+  return { words: doc.n, word: shownText(wordText(doc, at)) };
 }
 
 export function show(next) {
@@ -130,6 +131,7 @@ function extend(direction) {
     const k = direction < 0 ? --from : to++, { t, l = 2, text } = doc.blocks[k];
     const el = make(t === 'h' ? `h${Math.min(6, l + 1)}` : TAGS[t], text, t === 'li' || t === 'n' ? t : '');
     el.index = k;
+    el.dir = 'auto'; // Arabic and Hebrew start on the right
     elements[k] = el;
     added.push(el);
     size += text.length + 60;
@@ -327,7 +329,7 @@ let readoutTimer;
 function setSpeed(wpm) {
   if (wpm === settings.speed) return;
   // A short buzz every 25 words a minute tells you how far you've gone without looking away from the word.
-  if (settings.buzz === 'on' && Math.round(wpm / 25) !== Math.round(settings.speed / 25)) navigator.vibrate?.(8);
+  if (settings.buzz === 'on' && Math.round(wpm / 25) !== Math.round(settings.speed / 25)) navigator.vibrate?.(10);
   settings.speed = wpm;
   readout.textContent = `${wpm} words/min`;
   readout.classList.add('on');
@@ -366,7 +368,11 @@ root.addEventListener('pointermove', (e) => {
   touch.x = e.clientX;
   touch.y = e.clientY;
   if (touch.held) { if (playing) setSpeed(slide.move(e.timeStamp, e.clientX)); return; }
-  if (!touch.moved && Math.hypot(touch.x - touch.x0, touch.y - touch.y0) > WOBBLE) { touch.moved = true; clearTimeout(touch.timer); }
+  const across = Math.abs(touch.x - touch.x0), up = Math.abs(touch.y - touch.y0);
+  if (touch.moved || Math.hypot(across, up) <= WOBBLE) return;
+  touch.moved = true;
+  // In the one-word view a thumb that slides sideways straight away can only be after a different speed, so the hold still counts.
+  if (view === 'text' || up > across) clearTimeout(touch.timer);
 });
 
 root.addEventListener('pointerup', (e) => {
@@ -443,7 +449,7 @@ scrub.addEventListener('keydown', (e) => {
   if (!by) return;
   e.preventDefault();
   e.stopPropagation();
-  moveTo(at + Math.round(by * doc.n / 100), { offerUndo: true });
+  moveTo(at + Math.sign(by) * Math.ceil(Math.abs(by) * doc.n / 100), { offerUndo: true });
   if (view === 'text') reveal();
 });
 

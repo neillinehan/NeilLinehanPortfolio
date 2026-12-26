@@ -128,7 +128,7 @@ export async function pageToBlocks(html, address) {
     base.href = address;
     page.head.prepend(base);
   }
-  const { Readability } = await import('../vendor/readability.js');
+  const { Readability } = await import('../vendor/readability-0.6.0.js');
   const article = new Readability(page.cloneNode(true), { charThreshold: 200 }).parse();
   let blocks = [];
   if (article?.content) blocks = htmlToBlocks(new DOMParser().parseFromString(article.content, 'text/html').body);
@@ -138,7 +138,7 @@ export async function pageToBlocks(html, address) {
 
 /** Markdown, as written by hand or by a page-reading service. */
 export async function markdownToBlocks(source) {
-  const { marked } = await import('../vendor/marked.js');
+  const { marked } = await import('../vendor/marked-18.4.4.js');
   const text = source
     .replace(/\r\n?/g, '\n')
     .replace(/^\[\^[^\]\n]+\]:[ \t]*/gm, '\n')  // the notes themselves stay, as paragraphs

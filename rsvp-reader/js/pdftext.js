@@ -282,8 +282,8 @@ function setAside(paragraphs, body) {
 // ---- Reading the file -------------------------------------------------------
 
 export async function readPdf(file, onProgress = () => {}) {
-  const pdfjs = await import('../vendor/pdf.js');
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.js', import.meta.url).href;
+  const pdfjs = await import('../vendor/pdfjs-6.5.438.js');
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs-6.5.438.worker.js', import.meta.url).href;
   const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), verbosity: 0, isEvalSupported: false });
   let pdf;
   try {

@@ -20,7 +20,11 @@ const make = (tag, props = {}, ...children) => {
 
 let current = null; // the document on the reading screen, without its text
 
+/** If the browser's storage fails, you can still open things and read them. They just won't be kept. */
+const docs = () => listDocs().catch((e) => { console.warn(e); return []; });
+
 async function route() {
+  for (const sheet of document.querySelectorAll('dialog[open]')) sheet.close();
   const { id, view } = history.state ?? {};
   if (!id) {
     reader.close();
@@ -31,8 +35,8 @@ async function route() {
   } else if (current?.id === id) {
     reader.show(view);
   } else {
-    const doc = (await listDocs()).find((d) => d.id === id), text = await getText(id);
-    if (doc && text) return enter(doc, text, view);
+    const doc = (await docs()).find((d) => d.id === id), text = doc && await getText(id);
+    if (text) return enter(doc, text, view);
     history.replaceState(null, '');
     await route();
   }
@@ -41,11 +45,11 @@ addEventListener('popstate', route);
 
 function enter(doc, text, view) {
   current = doc;
-  doc.opened = Date.now();
-  saveDoc(doc).catch(console.warn);
+  busy();
   $('home').hidden = true;
   $('reader').hidden = false;
-  reader.open({ ...text, ...doc });
+  Object.assign(doc, reader.open({ ...text, ...doc }), { opened: Date.now() });
+  saveDoc(doc).catch(console.warn);
   reader.show(view);
 }
 
@@ -80,14 +84,13 @@ const facts = (doc) => {
 const siteName = (source) => (/^https?:/.test(source) ? new URL(source).hostname.replace(/^(?:www|m)\./, '') : '');
 
 async function drawList() {
-  const [last, ...rest] = await listDocs();
+  const [last, ...rest] = await docs();
   $('empty').hidden = Boolean(last);
   $('last').hidden = !last;
   if (last) {
     const card = $('resume'), remove = card.nextElementSibling;
     card.querySelector('strong').textContent = last.title;
     card.querySelector('.facts').textContent = facts(last);
-    card.ariaLabel = `${last.done ? 'Carry on reading' : 'Read'} ${last.title}. ${facts(last)}`;
     card.onclick = () => read(last);
     remove.ariaLabel = `Remove ${last.title}`;
     remove.onclick = () => discard(last);
@@ -103,9 +106,12 @@ async function drawList() {
   }));
 }
 
+let latest = 0; // counts the things you've asked to open; only the last one gets the screen
+
 async function read(doc) {
+  const turn = ++latest;
   const text = await getText(doc.id);
-  if (text) go(doc, text, doc.done ? 'word' : 'text'); // something new opens as a page, so you can see what it is and pick a place
+  if (text && turn === latest) go(doc, text, doc.done ? 'word' : 'text'); // something new opens as a page, so you can see what it is and pick a place
 }
 
 async function discard(doc) {
@@ -136,15 +142,18 @@ function say(text, address = '') {
 
 /** Runs one of the open* functions, adds the result to the list, and shows it. */
 async function bring(work, address) {
+  const turn = ++latest;
+  const waiting = () => turn === latest && !current; // you haven't opened something else in the meantime
   busy('Opening…');
   try {
-    const { blocks, toc, begin, ...about } = await work((part) => busy(`Opening… ${Math.round(part * 100)}%`));
+    const { blocks, toc, begin, ...about } = await work((part) => { if (waiting()) busy(`Opening… ${Math.round(part * 100)}%`); });
     const doc = await store({ ...about, begin }, { blocks, toc });
-    busy();
-    go(doc, { blocks, toc }, doc.done ? 'word' : 'text');
+    if (waiting()) go(doc, { blocks, toc }, doc.done ? 'word' : 'text');
+    else if (!current) await drawList();
     navigator.storage?.persist?.(); // asks the browser not to clear the list when space runs low
   } catch (e) {
     console.warn(e);
+    if (!waiting()) return;
     busy();
     say(address ? `${e.message}\n\nYou can still read it: open the page, copy the text, come back, and tap Paste.` : e.message, address);
   }
@@ -155,12 +164,13 @@ async function store({ begin, ...about }, text) {
   const bytes = new TextEncoder().encode(text.blocks.map((b) => b.text).join('\n'));
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const id = [...hash.slice(0, 12)].map((n) => n.toString(16).padStart(2, '0')).join('');
-  const known = (await listDocs()).find((d) => d.id === id);
+  const known = (await docs()).find((d) => d.id === id);
   if (known) return known;
+  // A quick estimate. The real number is known once it's on the screen (see enter).
   const words = text.blocks.reduce((n, b) => n + (b.text.match(/\S+/g)?.length ?? 0), 0);
   const word = text.blocks[begin].text.match(/\S+/)[0];
   const doc = { ...about, id, words, word, place: { block: begin, offset: 0 }, done: 0, left: words, opened: Date.now() };
-  await addDoc(doc, text);
+  await addDoc(doc, text).catch(console.warn);
   return doc;
 }
 

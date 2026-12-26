@@ -10,37 +10,54 @@ export const FILES = [
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'js/app.js', 'js/book.js', 'js/html.js', 'js/open.js', 'js/pace.js', 'js/pdftext.js', 'js/practice.js',
   'js/reader.js', 'js/store.js', 'js/text.js', 'js/web.js', 'js/words.js', 'js/zip.js',
-  'vendor/marked.js', 'vendor/pdf.js', 'vendor/pdf.worker.js', 'vendor/readability.js',
+  'vendor/marked-18.4.4.js', 'vendor/pdfjs-6.5.438.js', 'vendor/pdfjs-6.5.438.worker.js', 'vendor/readability-0.6.0.js',
 ];
 
-// Copies are named by the time they were made. Each launch uses the newest
-// complete copy, then looks for changes and, if there are any, makes a whole new
-// copy for the next launch. So the files in use always belong together, and an
-// update never needs a version number.
+// Copies are named by the time they were made. Each launch uses the newest copy,
+// then looks for changes and, if there are any, makes a whole new copy for the
+// next launch. So the files in use always belong together, and an update never
+// needs a version number.
 const NAME = 'rsvp-reader-';
 let copy; // the copy in use
 
 const copies = async () => (await caches.keys()).filter((key) => key.startsWith(NAME)).sort();
 
+/** For a launch: the newest copy. The ones before it are no longer needed. */
 async function newest() {
   const all = await copies();
   for (const key of all.slice(0, -1)) await caches.delete(key);
   return all.length ? caches.open(all.at(-1)) : undefined;
 }
 
-async function update() {
-  const fresh = await Promise.all(FILES.map((file) => fetch(file, { cache: 'no-cache' })));
-  if (!fresh.every((response) => response.ok)) throw new Error('the app could not be downloaded completely');
-  const last = (await copies()).at(-1);
-  if (last) {
-    const cache = await caches.open(last);
-    const tags = await Promise.all(FILES.map(async (file) => (await cache.match(file))?.headers.get('etag')));
-    if (fresh.every((response, i) => tags[i] && response.headers.get('etag') === tags[i])) return; // nothing changed
-  }
-  const parts = await Promise.all(fresh.map((response) => response.blob())); // all of it has arrived before any of it is kept
-  const cache = await caches.open(`${NAME}${Date.now()}`);
-  await Promise.all(FILES.map((file, i) => cache.put(file, new Response(parts[i], { headers: fresh[i].headers }))));
+/** For a page that is already open: the copy it was launched from, which is the oldest one left. */
+async function inUse() {
+  const [first] = await copies();
+  return first && caches.open(first);
 }
+
+const LASTING = /^(?:vendor|fonts|icons)\//; // big, and never changed: a new version gets a new name
+
+async function update() {
+  const last = (await copies()).at(-1), old = last && await caches.open(last);
+  let changed = !old;
+  // All of it has to arrive before any of it is kept.
+  const files = await Promise.all(FILES.map(async (file) => {
+    const before = await old?.match(file);
+    if (before && LASTING.test(file)) return [file, before];
+    const now = await fetch(file, { cache: 'no-cache' });
+    if (!now.ok) throw new Error(`${file} could not be downloaded`);
+    const body = await now.arrayBuffer();
+    // The dates and tags that GitHub Pages sends change every time the site is published, so they say nothing. Compare the files.
+    if (!before || !same(new Uint8Array(body), new Uint8Array(await before.arrayBuffer()))) changed = true;
+    // Without no-cache, the browser would reuse files it has seen lately, and could mix two versions.
+    return [file, new Response(body, { headers: { 'content-type': now.headers.get('content-type'), 'cache-control': 'no-cache' } })];
+  }));
+  if (!changed) return;
+  const next = await caches.open(`${NAME}${Date.now()}`);
+  await Promise.all(files.map(([file, response]) => next.put(file, response)));
+}
+
+const same = (a, b) => a.length === b.length && a.every((byte, i) => byte === b[i]);
 
 self.addEventListener('install', (event) => { self.skipWaiting(); event.waitUntil(update()); });
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
@@ -56,7 +73,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => { copy = await newest(); return (await copy?.match('./')) ?? fetch(request); })());
     event.waitUntil(update().catch(() => {})); // offline, most likely
   } else if (request.method === 'GET' && request.mode !== 'navigate') {
-    event.respondWith((async () => { copy ??= await newest(); return (await copy?.match(request)) ?? fetch(request); })());
+    event.respondWith((async () => { copy ??= await inUse(); return (await copy?.match(request)) ?? fetch(request); })());
   }
 });
 
