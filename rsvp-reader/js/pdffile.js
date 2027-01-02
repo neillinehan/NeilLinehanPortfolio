@@ -47,15 +47,17 @@ async function scrapsOf(page) {
   const { width, height, transform } = page.getViewport({ scale: 1 });
   const { items } = await page.getTextContent(), scraps = items.filter((i) => i.str !== undefined);
   let place = times([1, 0, 0, -1, 0, height], transform), tall = height;
-  // A wide table is often printed sideways on an upright page. If that's how most of the text stands, turn it.
-  const turned = { up: 0, down: 0, all: 0 };
+  // A wide table is often printed sideways on an upright page. If that's how most of the text stands, turn the page.
+  const runs = [0, 0, 0, 0]; // how many letters run to the right, up, to the left, and down
   for (const { str, transform } of scraps) {
-    const [a, b] = times(place, transform), n = str.trim().length;
-    turned.all += n;
-    if (Math.abs(b) > Math.abs(a)) turned[b > 0 ? 'up' : 'down'] += n;
+    const [a, b] = times(place, transform);
+    runs[Math.abs(a) >= Math.abs(b) ? (a < 0 ? 2 : 0) : (b > 0 ? 1 : 3)] += str.trim().length;
   }
-  if (turned.up > turned.all * 0.8) { place = times([0, -1, 1, 0, 0, width], place); tall = width; }
-  else if (turned.down > turned.all * 0.8) { place = times([0, 1, -1, 0, height, 0], place); tall = width; }
+  const way = runs.findIndex((n) => n > runs.reduce((a, b) => a + b) * 0.8);
+  if (way === 1) place = times([0, -1, 1, 0, 0, width], place);
+  if (way === 2) place = times([-1, 0, 0, -1, width, height], place);
+  if (way === 3) place = times([0, 1, -1, 0, height, 0], place);
+  if (way % 2 === 1) tall = width;
   return { height: tall, scraps: scraps.map(({ str, transform, width, fontName }) => ({ str, width, fontName, transform: times(place, transform) })) };
 }
 

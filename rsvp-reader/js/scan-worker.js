@@ -2,11 +2,13 @@
 // from the page, because one picture can take several seconds.
 //
 // The reading itself is done by Tesseract, a text recognizer made by other people
-// (see ../vendor). Around it, this file cuts a page into its columns, throws out
-// what isn't text, and works out where each line stands and how large it is.
+// (see ../vendor). Around it, this file turns a page the right way up, cuts it into
+// its columns, throws out what isn't text, and works out where each line stands and
+// how large it is.
 
 import { cutPage, threshold } from './columns.js';
 import { toLine } from './pdftext.js';
+import { upright } from './upright.js';
 
 const vendor = (name) => new URL(`../vendor/${name}`, import.meta.url).href;
 
@@ -28,11 +30,17 @@ async function start() {
   api.SetVariable('user_defined_dpi', '300'); // what the pictures are drawn at, or about that
 }
 
-/** Brightness, one byte for each dot. */
-function toGray(bitmap) {
-  const { width, height } = bitmap, canvas = new OffscreenCanvas(width, height), pen = canvas.getContext('2d', { willReadFrequently: true });
-  pen.drawImage(bitmap, 0, 0);
-  bitmap.close();
+/** Turns a picture clockwise by so many degrees, and gives its brightness, one byte for each dot. */
+function toGray(bitmap, turn, lean, scale = 1) {
+  const [width, height] = (turn % 180 ? [bitmap.height, bitmap.width] : [bitmap.width, bitmap.height]).map((n) => Math.round(n * scale));
+  const pen = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
+  pen.fillStyle = '#fff';
+  pen.fillRect(0, 0, width, height);
+  pen.imageSmoothingQuality = 'high';
+  pen.translate(width / 2, height / 2);
+  pen.rotate((turn + lean) * Math.PI / 180);
+  pen.scale(scale, scale);
+  pen.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
   const { data } = pen.getImageData(0, 0, width, height), gray = new Uint8Array(width * height);
   for (let i = 0, k = 0; i < gray.length; i++, k += 4) gray[i] = (data[k] * 77 + data[k + 1] * 150 + data[k + 2] * 29) >> 8;
   return { pixels: gray, width, height };
@@ -144,8 +152,21 @@ function findBox(left, right) {
   return less('letters', 0.15) ?? less('size', 0.88) ?? less('wide', 0.5) ?? [];
 }
 
+/** Reads a page: { height, lines, all, bad }, the last two as judge() gives them. `scale` is how many dots there are to a point. */
 function read({ bitmap, scale }) {
-  const { pixels, width, height } = toGray(bitmap), { pictures, beside } = cutPage({ left: 0, top: 0, width, height, pixels });
+  const { turns, lean } = upright(toGray(bitmap, 0, 0, 120 / 72 / scale)), good = ({ all, bad }) => all - 2 * bad;
+  let best;
+  for (const turn of turns) {
+    const page = readUpright(toGray(bitmap, turn, lean), scale);
+    if (!best || good(page) > good(best)) best = page;
+    if (page.all > 10 && page.bad < page.all * 0.4) break; // these are words
+  }
+  bitmap.close();
+  return best;
+}
+
+function readUpright({ pixels, width, height }, scale) {
+  const { pictures, beside } = cutPage({ left: 0, top: 0, width, height, pixels });
   const lines = new Map(pictures.map((p) => [p, linesIn(p, scale, pictures.length === 1)]));
   beside.forEach(([left, right], k) => {
     for (const line of findBox(...[left, right].map((side) => side.flatMap((p) => lines.get(p))))) line.box = k + 1;

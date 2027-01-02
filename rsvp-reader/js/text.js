@@ -9,6 +9,9 @@
 
 const LIGATURES = { 'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl', 'ﬅ': 'st', 'ﬆ': 'st' };
 
+/** Letters of scripts that are written without spaces between the words. */
+export const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+
 /** Removes invisible characters and runs of spaces. Line breaks are kept. */
 export function tidy(s) {
   return s
@@ -87,8 +90,11 @@ export function titleFrom(blocks) {
 /** Chapters: the given list, or the headings if there are enough to be useful. */
 export function contents(blocks, given) {
   if (given?.length > 1) return given;
-  const top = Math.min(...blocks.filter((b) => b.t === 'h').map((b) => b.l ?? 2));
-  const list = blocks.flatMap((b, block) => b.t === 'h' && (b.l ?? 2) <= top + 1
-    ? [{ title: b.text.replace(/\n/g, ' '), block, depth: (b.l ?? 2) - top }] : []);
+  const heads = blocks.flatMap((b, block) => (b.t === 'h' ? [{ title: b.text.replace(/\n/g, ' '), block, level: b.l ?? 2 }] : []));
+  const levels = [...new Set(heads.map((h) => h.level))].sort((a, b) => a - b), count = (l) => heads.filter((h) => h.level === l).length;
+  const main = Math.max(0, levels.findIndex((l) => count(l) > 2)); // above the chapters, there can be a title or the parts of a book
+  const parts = levels.slice(0, main).some((l) => count(l) > 1) ? 1 : 0;
+  const list = heads.filter((h) => h.level <= (levels[main + 1] ?? levels[main]))
+    .map(({ title, block, level }) => ({ title, block, depth: level < levels[main] ? 0 : level === levels[main] ? parts : parts + 1 }));
   return list.length > 2 ? list : [];
 }

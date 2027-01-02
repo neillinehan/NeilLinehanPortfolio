@@ -3,8 +3,9 @@
 //
 // Nothing here touches the screen, so all of it can be tested with Node.
 
+import { NO_SPACES } from './text.js';
+
 const LETTER = /[\p{L}\p{N}]/u;
-const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 const SOURCES = /^\S*\[\d{1,3}(?:[,–-]\s?\d{1,3})+\]\S*$/;
 const ADDRESS = /^\P{L}*(?:https?:\/\/|www\.)\S|^\S+@\S+\.\p{L}/iu;
 

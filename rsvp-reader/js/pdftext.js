@@ -8,8 +8,9 @@
 //
 // Nothing here touches the screen, so all of it can be tested with Node.
 
-import { tidy, capitals } from './text.js';
+import { tidy, capitals, NO_SPACES } from './text.js';
 import { raise, lower } from './html.js';
+import { placeChapters, findPrinted } from './chapters.js';
 
 const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
 
@@ -26,7 +27,9 @@ const half = (n) => Math.round(n * 2) / 2;
 const CELL = '\uE000'; // stands for a wide gap, as between the cells of a table, until the end
 const SPLIT = '\u00AD'; // a hyphen that is only there because the line ends ("soft hyphen")
 const ENDS_SENTENCE = /[.!?:;…]["'”’)\]]*$/;
+const wideGap = (text) => (/[.!?:;]["'”’]?\s*$/.test(text) ? 3.2 : 1.8); // the gap between two cells, in sizes of the letters: old books leave a lot of room after a sentence
 const NUMBERED = /^(?:\d{1,2}(?:\.\d{1,2})*|[A-Z](?:\.\d{1,2})+)\.?\s+\p{Lu}/u; // "3.2 Results"
+const SECTION = /^(?:[IVXLC]{1,7}|[A-Z]|\d{1,2})\.?$/; // "IV" on a line of its own
 const CAPTION = /^(?:fig(?:ure)?|table|algorithm|listing|scheme|chart|box)\b/i;
 const BULLET = /^(?:[•◦▪‣●○■□–—*·]|\(?(?:\d{1,2}|[a-z]|[ivx]{1,4})[.)])\s/;
 const PAGE_NUMBER = /^(?:page\s*)?[-–—\s]*(\d{1,4}|[ivxlc]{1,7})[-–—\s]*(?:(?:of|\/)\s*\d{1,4})?$/i;
@@ -36,6 +39,9 @@ const ACCENTS = { '´': '\u0301', '`': '\u0300', '¨': '\u0308', 'ˆ': '\u0302',
 const joinAccents = (s) => s.replace(/ ?([´¨ˆ˜ˇ˘˚¯¸]|(?<=\p{L})`(?=\p{L})) ?(\p{L})/gu,
   (all, accent, letter, at) => (at > 0 && all[0] === ' ' && !/\p{L}/u.test(s[at - 1]) ? ' ' : '') + ((letter === 'ı' ? 'i' : letter) + ACCENTS[accent]).normalize('NFC'));
 
+const RIGHT_TO_LEFT = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/g; // Hebrew and Arabic
+const SHAPED = /[\uFB1D-\uFDFF\uFE70-\uFEFC]+/g; // the same letters, in the shape they have at one spot in a word
+
 // ---- Scraps to lines --------------------------------------------------------
 
 /**
@@ -44,6 +50,9 @@ const joinAccents = (s) => s.replace(/ ?([´¨ˆ˜ˇ˘˚¯¸]|(?<=\p{L})`(?=\p{L
  * next, which a simple top-to-bottom sort would scramble.
  */
 export function toLines(items) {
+  const count = (letters) => items.reduce((n, { str }) => n + (str.match(letters)?.length ?? 0), 0);
+  const mirrored = count(RIGHT_TO_LEFT) > count(/\p{L}/gu) / 2; // seen in a mirror, a page that runs from right to left is like any other
+  if (mirrored) items = items.map((i) => ({ ...i, transform: [...i.transform.slice(0, 4), -i.transform[4] - i.width, i.transform[5]] }));
   const lines = [];
   let line = null, spaced = false;
   for (const { str, transform: [a, b, c, d, x, y], width, bold } of items) {
@@ -51,9 +60,10 @@ export function toLines(items) {
     if (Math.abs(b) > Math.abs(a) * 0.1) continue; // sideways text, such as a stamp in the margin
     const size = Math.hypot(c, d);
     if (!size) continue;
-    const scrap = { str, x, y, right: x + width, size, bold, spaced };
+    const scrap = { str, x, y, right: x + width, size, bold, spaced: spaced && !mirrored };
     spaced = false;
-    const same = line && Math.abs(y - line.y) < Math.max(size, line.size) * 0.55 && x - line.right > -size * 0.6;
+    const same = line && Math.abs(y - line.y) < Math.max(size, line.size) * 0.55 &&
+      (x - line.right > -size * 0.6 || mirrored && Math.min(...line.parts.map((p) => p.x)) - scrap.right > -size * 0.6); // files list such a line from either end
     if (!same && fillGap(lines, scrap)) continue;
     if (!same) {
       line = { y, size, right: -Infinity, parts: [] };
@@ -64,6 +74,7 @@ export function toLines(items) {
     line.right = Math.max(line.right, scrap.right);
     if (size > line.size * 1.25) { line.size = size; line.y = y; } // began with something small
   }
+  if (mirrored) for (const { parts } of lines) parts.sort((a, b) => a.x - b.x);
   return lines.map(compose).filter((l) => l.text && l.text !== SPLIT);
 }
 
@@ -95,14 +106,14 @@ function compose({ parts, y, size: main }) {
       piece = up ? raise(str.trim()) : at < y ? lower(str.trim()) : str;
     }
     const gap = x - right;
-    if (k && gap > size * 1.8) text = `${text.trimEnd()}${CELL}`; // cells of a table, names in a row
+    if (k && gap > size * wideGap(text)) text = `${text.trimEnd()}${CELL}`; // cells of a table, names in a row
     else if (k && (spaced || gap > size * 0.17) && !/\s$/.test(text) && !/^\s/.test(piece)) text += ' ';
     text += piece;
     right = Math.max(right, end);
     letters.set(half(size), (letters.get(half(size)) ?? 0) + str.length);
     if (bold) heavy += str.length;
   });
-  return { y, left: first.x, right, size: commonest(letters), bold: heavy > text.length * 0.8, text: joinAccents(tidy(text)) + (/\u00AD\s*$/.test(text) ? SPLIT : '') };
+  return { y, left: first.x, right, size: commonest(letters), bold: heavy > text.length * 0.8, text: joinAccents(tidy(text)).replace(SHAPED, (s) => s.normalize('NFKC')) + (/\u00AD\s*$/.test(text) ? SPLIT : '') };
 }
 
 /**
@@ -111,10 +122,25 @@ function compose({ parts, y, size: main }) {
  */
 export function toLine({ words, y, left, right, size, thick, trust, part, box }, height) {
   const gaps = words.slice(1).map((w, k) => w.left - words[k].right);
-  const wide = Math.max(size * 1.8, 3 * median([...gaps, 0])); // in a narrow column, all the gaps in a line can be wide
-  const text = words.map((w, k) => (k ? (gaps[k - 1] > wide ? CELL : ' ') : '') + w.text).join('');
+  const usual = median([...gaps, 0]); // in a narrow column, all the gaps in a line can be wide
+  const text = words.map((w, k) => (k ? (gaps[k - 1] > Math.max(size * wideGap(words[k - 1].text), 3 * usual) ? CELL : ' ') : '') + w.text).join('');
   const round = (n) => Math.round(n * 10) / 10;
   return { y: round(height - y), left: round(left), right: round(right), size: round(size), thick: Math.round(thick * 100) / 100, trust, part, box, text: tidy(text) };
+}
+
+/**
+ * The text that another machine put behind a picture stands in the right places, but its sizes are often guesses, which
+ * change from line to line. But the lines of a text are all equally far apart. Those get the same size.
+ */
+function evenGuesses(pages) {
+  for (const { lines } of pages) {
+    const falls = lines.slice(1).map((l, k) => lines[k].y - l.y), pitch = commonest(falls.filter((f) => f > 0).map((f) => [half(f), 1]));
+    for (let i = 0, to; i < lines.length; i = to) {
+      for (to = i + 1; Math.abs(falls[to - 1] - pitch) < pitch * 0.1 && Math.abs(lines[to].left - lines[to - 1].left) < pitch * 2; to++);
+      const run = lines.slice(i, to), size = median(run.flatMap((l) => Array(l.text.length).fill(l.size)));
+      for (const l of run) Object.assign(l, { size, guess: run.length < 3 });
+    }
+  }
 }
 
 /**
@@ -172,14 +198,12 @@ function dropMargins(pages, body) {
   const found = new Set();
   // Anything in the margin that says the same, apart from a number, on three pages or more.
   const seen = new Map();
-  const key = (l) => `${l.text.toLowerCase().replace(/\d+|\b[ivxlc]+\b/g, '#')}@${Math.round(l.y / 4)}`;
+  const key = (l, rough, top) => (rough ? `${l.text.split(CELL).sort((a, b) => b.length - a.length)[0].toLowerCase().replace(/[^\p{L}]+/gu, '')}@${top}` // the number beside it is often misread
+    : `${l.text.toLowerCase().replace(/\d+|\b[ivxlc]+\b/g, '#')}@${Math.round(l.y / 4)}`);
   const inMargin = (l, height) => l.y > height * 0.9 || l.y < height * 0.1;
-  for (const { lines, height } of pages) {
-    for (const k of new Set(lines.filter((l) => inMargin(l, height)).map(key))) seen.set(k, (seen.get(k) ?? 0) + 1);
-  }
-  for (const { lines, height } of pages) {
-    for (const l of lines) if (inMargin(l, height) && (PAGE_NUMBER.test(l.text) || seen.get(key(l)) > 2)) found.add(l);
-  }
+  const keys = pages.map(({ lines, height, rough }) => new Map(lines.filter((l) => inMargin(l, height)).map((l) => [l, key(l, rough, l.y > height / 2)])));
+  for (const page of keys) for (const k of new Set(page.values())) seen.set(k, (seen.get(k) ?? 0) + 1);
+  for (const page of keys) for (const [l, k] of page) if (PAGE_NUMBER.test(l.text) || seen.get(k) > 2 && k.indexOf('@') > 4) found.add(l);
   // Many titles change from page to page, and on a scan they are often cut off or misread. But they stand by themselves,
   // in the same place on many pages.
   const all = pages.filter((p) => p.lines.length).map((page) => ({ page, rows: rowsOf(page.lines) }));
@@ -245,10 +269,11 @@ function startsParagraph(line, last, first, pitch, body) {
   if (Math.abs(size - last.size) > Math.max(size, last.size) * 0.07) return true;
   if (line.text.includes(CELL) || last.text.includes(CELL)) return true; // rows of a table
   const ends = ENDS_SENTENCE.test(last.text);
+  if (SECTION.test(last.text) && last.left - line.left > size * 3) return true;
   if (BULLET.test(line.text) && (ends || !/^\(?[a-z]/.test(line.text))) return true; // ("i think" can begin any line)
   const moved = line.page !== last.page || line.y > last.y + size; // top of the next column or page
   const fall = last.y - line.y;
-  if (!moved && fall > (pitch.get(size) ?? size * (size > body * 1.25 ? 1.6 : 1.25)) * 1.3) return true;
+  if (!moved && fall > (pitch.get(`${size} ${line.page}`) ?? pitch.get(size) ?? size * (size > body * 1.25 ? 1.6 : 1.25)) * 1.3) return true;
   if (NUMBERED.test(line.text) && (line.bold || NUMBERED.test(last.text))) return true;
   if (line.bold !== last.bold && (ends || moved)) return true;
   if (size > body * 1.25 && line.bold === last.bold && !moved && !ends) return false; // a title on two lines
@@ -288,7 +313,7 @@ function joinLines(text, next, words) {
   if (end.endsWith(SPLIT)) return text.slice(0, -1).replace(/[-‐]$/, '') + next;
   const m = end.match(/([\p{L}\p{N}]+)([-‐])$/u);
   const n = m && next.match(/^([\p{L}\p{N}]+)(-\p{L})?/u);
-  if (!n) return `${text}${/[—–/]$/.test(end) ? '' : ' '}${next}`;
+  if (!n) return `${text}${/[—–/]$/.test(end) || NO_SPACES.test(next[0]) && NO_SPACES.test(end.slice(-2)) ? '' : ' '}${next}`; // (in Chinese, a comma can be last)
   const a = m[1].toLowerCase(), b = n[1].toLowerCase();
   const isPart = () => {
     if (!/^\p{Ll}/u.test(next)) return false;                         // "Anglo-" + "Saxon", "CIFAR-" + "10"
@@ -334,6 +359,7 @@ export function pagesToBlocks(pages) {
   // In a scan, some text can come from the file and some from our own recognizer (that has a `trust`). They don't measure alike.
   const rough = layout.filter((p) => p.rough).flatMap((p) => p.lines), ours = rough.filter((l) => l.trust !== undefined), theirs = rough.filter((l) => l.trust === undefined);
   for (const l of ours) if (STARS.test(l.text)) l.text = '* * *';
+  evenGuesses(layout.filter((p) => p.rough && !p.lines.some((l) => l.trust !== undefined)));
   evenOut(ours);
   evenOut(theirs);
   if (ours.length && theirs.length) {
@@ -348,14 +374,13 @@ export function pagesToBlocks(pages) {
   }, 0);
   const typical = median(layout.filter((p) => p.lines.length > 5).map((p) => p.lines.reduce((n, l) => n + l.text.split(' ').length, 0))) ?? 250;
 
-  const falls = new Map();
+  const falls = new Map(); // from each line to the next, by their size. The pages of a scan can also have different scales
   for (let i = 1; i < lines.length; i++) {
-    const fall = lines[i - 1].y - lines[i].y, { size } = lines[i];
+    const fall = lines[i - 1].y - lines[i].y, { size, page } = lines[i];
     if (lines[i].size !== lines[i - 1].size || fall < size * 0.8 || fall > size * 2.2) continue;
-    if (!falls.has(size)) falls.set(size, []);
-    falls.get(size).push(fall);
+    for (const key of layout[page].rough ? [size, `${size} ${page}`] : [size]) falls.set(key, [...falls.get(key) ?? [], fall]);
   }
-  const how = { body, words: vocabulary(lines), pitch: new Map([...falls].filter(([, list]) => list.length > 3).map(([size, list]) => [size, median(list)])) };
+  const how = { body, words: vocabulary(lines), pitch: new Map([...falls].filter(([key, list]) => list.length > (key === +key ? 3 : 7)).map(([key, list]) => [key, median(list)])) };
 
   // Boxes beside the text are gathered apart from it, and each goes after the paragraph that it stands next to.
   const inBox = (l) => l.box !== undefined;
@@ -369,17 +394,20 @@ export function pagesToBlocks(pages) {
   }
   const paragraphs = setAside(rejoin(withWaiting(main, pages, typical), how), body).flatMap((p) => [p, ...p.boxes]);
 
-  // Sizes on a picture are only measured, so there a heading has to be clearly larger than the text.
-  const isLarge = (p) => p.size > body * (layout[p.page].rough ? 1.14 : 1.06);
+  // A heading is larger than the text on its page, which in some chapters is larger than in the others. Sizes on a picture are only measured, so there it has to be clearly larger.
+  const usual = layout.map((p) => { const size = bodyOf(p.lines); return p.lines.filter((l) => l.size === size).length > 7 ? Math.max(size, body) : body; });
+  const isLarge = (p) => p.size > usual[p.page] * (p.first?.guess ? 1.3 : layout[p.page].rough ? 1.14 : 1.06);
+  const alone = (p) => p.first === p.last && p.first.left - p.first.column.left > p.size * 3; // one line, and not at the margin
   const large = [...new Set(paragraphs.filter(isLarge).map((p) => p.size))].sort((a, b) => b - a);
   return paragraphs.map((p) => {
     const { size, page, y } = p, x = p.first?.left, text = p.text.replaceAll(CELL, ' · ').replaceAll(SPLIT, '').replace(/^[•◦▪‣●○■□]\s+/, '');
     if (p.unread) return { t: 'x', label: p.waiting ? `Page ${page + 1}` : '[picture]', text, page, y, waiting: p.waiting };
     if (p.aside) return { t: 'x', label: p.aside, text, page, y, x };
     if (p.quote) return { t: 'q', text, page, y, x };
-    const short = text.length < 160 && /\p{L}{2}/u.test(text) && !/[.,;-]$/.test(text) && !(p.first.trust < 75);
+    const loud = capitals(text.replace(/\.$/, '')) && size >= body; // old books end a heading with a period
+    const short = text.length < 160 && /\p{L}{2}/u.test(text) && (loud || !/[.,;-]["'”’]?$/.test(text)) && !(p.first.trust < 75);
     if (short && isLarge(p)) return { t: 'h', l: Math.min(5, large.indexOf(size) + 1), text, page, y, x };
-    if (short && text.length < 90 && (NUMBERED.test(text) || p.bold && !CAPTION.test(text) && !/:$/.test(text) || size === body && capitals(text))) {
+    if (short && text.length < 90 && (NUMBERED.test(text) && (p.bold || !/\p{Ll}$/u.test(text) || text.length < 50) || p.bold && !CAPTION.test(text) && !/:$/.test(text) || loud) || SECTION.test(text) && alone(p)) {
       return { t: 'h', l: Math.min(6, large.length + 1), text, page, y, x };
     }
     return { t: text.length < p.text.length ? 'li' : 'p', text, page, y, x };
@@ -464,35 +492,10 @@ function setAside(paragraphs, body) {
   return out;
 }
 
-// ---- Chapters ---------------------------------------------------------------
+// ---- Both at once ------------------------------------------------------------
 
-const plain = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
-
-/**
- * Finds where the chapters in a PDF's own list begin: [{ title, page, x, y, depth }] becomes [{ title, block, depth }].
- * Many lists only name the page, or a spot near the heading. So a heading on that page that says the same comes first.
- */
-export function placeChapters(chapters, blocks) {
-  return chapters.flatMap(({ title, page, x, y, depth }) => {
-    const on = blocks.flatMap((b, k) => (b.page === page ? [k] : [])), name = plain(title);
-    const alike = (k) => { // from 0, nothing in common, to 1, the same
-      const text = plain(blocks[k].text.slice(0, 300)), [short, long] = text.length < name.length ? [text, name] : [name, text];
-      return short.length > 3 && long.includes(short) ? short.length / long.length : 0;
-    };
-    const best = (list, least) => list.filter((k) => alike(k) >= least).sort((a, b) => alike(b) - alike(a))[0];
-    const away = (k) => { // how far below that spot the block begins; one in another column is further
-      const fall = y - blocks[k].y;
-      return fall < -4 ? Infinity : fall + (x && Math.abs(blocks[k].x - x) > 60 ? 100 : 0);
-    };
-    let block = best(on.filter((k) => blocks[k].t === 'h'), 0.5) ?? best(on, 0.7);
-    if (block === undefined && y !== null) block = on.filter((k) => away(k) < Infinity).sort((a, b) => away(a) - away(b))[0];
-    block ??= y === null && on.length ? on[0] : blocks.findIndex((b) => b.page > page);
-    return block < 0 ? [] : [{ title, block, depth }];
-  });
-}
-
-/** Both at once: what readPdf found (see pdffile.js) becomes { blocks, toc }. */
+/** What readPdf found (see pdffile.js) becomes { blocks, toc }, with the chapters in toc if there's a list of them in the file or in the text. */
 export function pagesToText({ pages, outline }) {
-  const blocks = pagesToBlocks(pages);
-  return { blocks, toc: placeChapters(outline, blocks) };
+  const blocks = pagesToBlocks(pages), given = placeChapters(outline, blocks);
+  return { blocks, toc: given.length > 1 ? given : findPrinted(pages, blocks) };
 }
