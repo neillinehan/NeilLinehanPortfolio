@@ -105,25 +105,43 @@ main { position: fixed; inset: 0; display: grid; grid-template: auto minmax(0, 1
 #page pre { font-family: inherit; font-size: .84em; line-height: 1.45; white-space: pre-wrap; padding: .8em 1em; background: var(--raised); border-radius: 8px; }
 ::highlight(here) { color: var(--here); background: var(--here-soft); text-decoration: underline 2px; text-underline-offset: .18em; }
 
-.around { position: absolute; left: 22px; right: 22px; height: 7.2em; overflow: hidden; display: flex; flex-direction: column; font-size: 18px; line-height: 1.5; color: var(--dim); white-space: pre-line; transition: opacity .15s; }
-.before { bottom: calc(100% - var(--y) + var(--word) * .72 + 26px); justify-content: flex-end; mask: linear-gradient(transparent, #000 60%); }
-.after { top: calc(var(--y) + var(--word) * .72 + 26px); mask: linear-gradient(#000 40%, transparent); }
-#readout { position: absolute; left: 0; right: 0; top: calc(var(--y) + var(--word) * .72 + 34px); text-align: center; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--dim); opacity: 0; transition: opacity .3s; }
-#readout.on { opacity: 1; transition: none; }
+/* The text around the word. reader.js moves the lines up by one whenever the word goes on to the next. */
+.around { position: absolute; left: 22px; right: 22px; overflow: hidden; color: var(--dim); transition: opacity .15s; }
+.before { top: max(0px, calc(var(--y) - var(--word) * .72 - 156px)); bottom: calc(100% - var(--y) + var(--word) * .72 + 26px); mask: linear-gradient(transparent, #000 60%); }
+.after { top: calc(var(--y) + var(--word) * .72 + 26px); height: 130px; mask: linear-gradient(#000 40%, transparent); }
+.lines { position: absolute; left: 0; right: 0; font-size: 18px; line-height: 27px; overflow-wrap: break-word; transition: translate .15s; }
+.before .lines { top: 100%; }
+.lines p { white-space: pre-line; margin-bottom: 14px; }
+::highlight(gone) { color: transparent; }
 
 #chip { position: absolute; left: 16px; right: 16px; bottom: 10px; display: flex; justify-content: center; pointer-events: none; transition: opacity .15s; }
 #chip > * { min-height: 44px; display: flex; align-items: center; padding: 8px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.3; text-align: center; text-wrap: balance; }
 #chip > button { background: var(--ink); color: var(--paper); border: 0; pointer-events: auto; }
 
-#panel { padding: 8px 16px 14px; transition: opacity .15s; }
-#panel .facts { display: flex; justify-content: space-between; padding: 0 4px; }
+#panel { position: relative; padding: 8px 16px 14px; }
+/* The speed, shown while you change it. It's down here, away from the word, and in the middle, where a thumb covers it least. */
+#readout { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-variant-numeric: tabular-nums; color: var(--dim); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.playing #readout.on { opacity: 1; transition: none; }
+#panel .facts { display: flex; justify-content: space-between; gap: 14px; padding: 0 4px; white-space: nowrap; }
+#section { color: var(--ink); min-height: 1.4em; }
+#section :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #scrub { height: 40px; margin: 0 4px 6px; display: grid; align-items: center; touch-action: none; cursor: grab; }
 #scrub i { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--here) var(--done), var(--line) var(--done)); position: relative; }
 #scrub i::after { content: ''; position: absolute; left: var(--done); top: 50%; width: 18px; height: 18px; border-radius: 50%; translate: -50% -50%; background: var(--here); }
-.buttons { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; }
-.buttons button { min-height: 58px; touch-action: inherit; }
-.top { transition: opacity .15s; }
-.playing .top, .playing #panel, .playing .around, .playing #chip { opacity: 0; }
+.buttons { display: grid; grid-template-columns: 1.15fr 1fr 1.45fr 1fr; gap: 8px; }
+.buttons button { min-height: 58px; padding: 0 4px; font-size: 16px; white-space: nowrap; touch-action: inherit; }
+.buttons #play { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 17px; background: var(--ink); color: var(--paper); }
+#play .icon { width: 15px; height: 18px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.free #play .icon { clip-path: polygon(0 0, 33% 0, 33% 100%, 0 100%, 0 0, 67% 0, 100% 0, 100% 100%, 67% 100%, 67% 0); }
+
+/* While words play there is only the word, and the text around it if you want that. */
+.top, .buttons, #panel .facts, #scrub { transition: opacity .15s; }
+.playing .top, .playing #panel .facts, .playing #scrub, .playing #chip, .playing .buttons, .playing[data-around=off] .around { opacity: 0; }
+.playing :is(.top *, #scrub, #chip *) { pointer-events: none; } /* a tap there is meant to pause */
+/* When they play on their own, the buttons stay, but quietly. */
+.playing.free .buttons { opacity: 1; }
+.free .buttons button { background: none; color: var(--dim); }
+.free .buttons #play { background: var(--raised); color: var(--dim); }
 
 /* ---- Sheets ---- */
 
@@ -142,14 +160,17 @@ dialog h2 { font-size: 20px; }
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
 .choice label:has(:checked) { background: var(--ink); color: var(--paper); }
 .choice label:has(:focus-visible) { outline: 3px solid var(--dim); outline-offset: 2px; }
-textarea { width: 100%; font: inherit; color: inherit; background: var(--raised); border: 0; border-radius: 12px; padding: 14px; margin-bottom: 12px; resize: none; }
-textarea::placeholder { color: var(--dim); }
+textarea, [type=password] { width: 100%; font: inherit; color: inherit; background: var(--raised); border: 0; border-radius: 12px; padding: 14px; margin-bottom: 12px; resize: none; }
+::placeholder { color: var(--dim); }
 #contents { padding-inline: 0; }
-#contents h2 { padding: 0 20px 8px; }
-#compose h2 { padding-bottom: 12px; }
+#contents h2 { padding: 0 20px; }
+#contents > p { padding: 2px 20px 10px; }
+#compose h2, #locked h2 { padding-bottom: 12px; }
+#locked p { margin-bottom: 12px; color: var(--here); }
 #contents ol { list-style: none; padding: 0; }
-#contents button { display: block; width: 100%; min-height: 48px; padding: 10px 20px 10px calc(20px + var(--depth, 0) * 18px); text-align: left; background: none; border-radius: 0; font-weight: 400; line-height: 1.3; }
-#contents [aria-current] { color: var(--here); font-weight: 600; }
+#contents button { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; width: 100%; min-height: 48px; padding: 10px 20px 10px calc(20px + var(--depth, 0) * 18px); text-align: left; background: none; border-radius: 0; font-weight: 400; line-height: 1.3; }
+#contents .facts { flex: none; }
+#contents [aria-current], #contents [aria-current] .facts { color: var(--here); font-weight: 600; }
 #message p { margin-bottom: 18px; white-space: pre-line; }
 #message form { display: grid; gap: 10px; }
 #message .main ~ .main { background: var(--raised); color: var(--ink); }

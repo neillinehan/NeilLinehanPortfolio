@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { tidy, decode, plainToBlocks, titleFrom, contents } from '../js/text.js';
 import { sortText } from '../js/open.js';
-import { cleanAddress, readAddress } from '../js/web.js';
+import { readAddress } from '../js/web.js';
 
 // Node has no browser workers. This stand-in runs the same program in place.
 globalThis.Worker = class {
@@ -70,12 +70,6 @@ test('a selection shared from Chrome loses the quotation marks and the link', ()
   const s = sortText(`"${words}"\n https://example.com/a#:~:text=the%20selected`);
   assert.equal(s.text, words);
   assert.equal(s.source, 'https://example.com/a');
-});
-
-test('tracking codes are removed from addresses, real parameters are not', () => {
-  assert.equal(cleanAddress('https://a.com/p?id=7&utm_source=x&fbclid=123#top'), 'https://a.com/p?id=7');
-  assert.equal(cleanAddress('https://x.com/u/status/20?s=20&t=abc'), 'https://x.com/u/status/20');
-  assert.equal(cleanAddress('https://a.com/video?t=90&s=1'), 'https://a.com/video?t=90&s=1');
 });
 
 test('a Bluesky thread is read straight from Bluesky, without other people’s replies', async (t) => {

@@ -1,8 +1,8 @@
-// Web pages, Markdown and book chapters: from HTML to blocks of text.
+// HTML and Markdown: turned into blocks of text. (For whole web pages, see page.js.)
 
 import { plainToBlocks, tidy } from './text.js';
 
-const BLOCK = new Set(('address article aside blockquote body center dd details dialog div dl dt fieldset figcaption figure ' +
+export const BLOCK = new Set(('address article aside blockquote body center dd details dialog div dl dt fieldset figcaption figure ' +
   'footer form h1 h2 h3 h4 h5 h6 header hgroup hr html li main menu nav ol p pre search section summary table tbody td tfoot ' +
   'th thead tr ul').split(' '));
 const SKIP = new Set(('script style noscript template svg canvas audio video iframe object embed button input select textarea ' +
@@ -117,23 +117,6 @@ export function htmlToBlocks(root, mark) {
   walk(root);
   flush();
   return blocks;
-}
-
-/** Finds the article in a whole web page and leaves out menus, ads and footers. */
-export async function pageToBlocks(html, address) {
-  const page = new DOMParser().parseFromString(html, 'text/html');
-  const name = page.querySelector('meta[property="og:title"]')?.content || page.title;
-  if (address) {
-    const base = page.createElement('base');
-    base.href = address;
-    page.head.prepend(base);
-  }
-  const { Readability } = await import('../vendor/readability-0.6.0.js');
-  const article = new Readability(page.cloneNode(true), { charThreshold: 200 }).parse();
-  let blocks = [];
-  if (article?.content) blocks = htmlToBlocks(new DOMParser().parseFromString(article.content, 'text/html').body);
-  if (blocks.reduce((n, b) => n + b.text.length, 0) < 200) blocks = htmlToBlocks(page.body); // too short to be an article
-  return { title: tidy(article?.title || name || ''), by: tidy(article?.byline || ''), blocks };
 }
 
 /** Markdown, as written by hand or by a page-reading service. */

@@ -107,3 +107,44 @@ test('a deliberate slide is kept', () => {
   const chosen = s.wpm;
   assert.equal(s.end(t + 200), chosen);
 });
+
+// ---- Swipes, while the words go by on their own ----
+
+const swipe = (sign = 1) => { const s = new SpeedSlide(); s.start(0, 200, 300, sign, 'swipe'); return s; };
+
+test('a quick swipe counts right up to the moment the thumb leaves', () => {
+  for (const ms of [70, 120, 200, 400]) {
+    const s = swipe(), t = slide(s, 0, 200, 290, ms), shown = s.wpm;
+    assert.ok(shown > 380 && shown < 430, `${ms} ms: ${shown}`);
+    assert.equal(s.end(t), shown, `${ms} ms`);
+  }
+});
+
+test('a flick after a pause in mid-touch counts too', () => {
+  const s = swipe();
+  s.move(900, 201);
+  slide(s, 900, 200, 290, 70);
+  assert.ok(s.end(972) > 380);
+});
+
+test('after a careful swipe, the roll of a lifting thumb does not count', () => {
+  const s = swipe();
+  let t = slide(s, 0, 200, 260, 500);
+  const chosen = s.wpm;
+  t += 400; // it rests on the number it wants
+  slide(s, t, 260, 272, 60);
+  assert.notEqual(s.wpm, chosen);
+  assert.equal(s.end(t + 62), chosen);
+});
+
+test('a swipe changes the speed less than the same slide during a hold', () => {
+  const held = hold(1), swiped = swipe();
+  slide(held, 0, 200, 300); slide(swiped, 0, 200, 300);
+  assert.ok(swiped.wpm > 350 && swiped.wpm < held.wpm - 50, `${swiped.wpm} and ${held.wpm}`);
+});
+
+test('a touch that hardly moves is no swipe', () => {
+  const s = swipe();
+  for (let t = 16; t < 400; t += 16) s.move(t, 200 + 7 * Math.sin(t / 60));
+  assert.equal(s.end(400), 300);
+});

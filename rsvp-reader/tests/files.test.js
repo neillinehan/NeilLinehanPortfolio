@@ -7,12 +7,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
-const kept = read('sw.js').match(/FILES = \[([\s\S]*?)\]/)[1].match(/'[^']+'/g).map((s) => s.slice(1, -1));
+const list = (name) => read('sw.js').match(new RegExp(`${name} = \\[([\\s\\S]*?)\\]`))[1].match(/'[^']+'/g).map((s) => s.slice(1, -1));
+const filesIn = (folder) => readdirSync(new URL(folder, root), { withFileTypes: true })
+  .flatMap((f) => (f.isDirectory() ? filesIn(`${folder}/${f.name}`) : [`${folder}/${f.name}`]));
 
 test('every file of the app is kept for use offline', () => {
-  const files = ['js', 'vendor', 'fonts', 'icons'].flatMap((folder) => readdirSync(new URL(folder, root)).map((name) => `${folder}/${name}`))
-    .filter((file) => !/\.(?:md|txt)$/.test(file));
-  assert.deepEqual([...kept].sort(), ['./', 'manifest.webmanifest', 'style.css', ...files].sort());
+  const files = ['js', 'vendor', 'fonts', 'icons'].flatMap(filesIn).filter((file) => !/\.(?:md|txt)$|\/LICENSE_/.test(file));
+  assert.deepEqual([...list('FILES'), ...list('LATER')].sort(), ['./', 'manifest.webmanifest', 'style.css', ...files].sort());
 });
 
 test('everything the page and the manifest point to exists', () => {

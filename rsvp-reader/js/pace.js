@@ -41,7 +41,10 @@ const DEAD_ZONE = 10;   // px a thumb may wobble before the speed reacts
 const DRIFT = 900;      // ms over which slow drift is forgiven
 const REST = 600;       // ms of stillness after which wobble is ignored again
 const LIFT = 90;        // ms before release that are ignored: a lifting thumb rolls
-const DOUBLING = 105;   // px of slide that doubles (or halves) the speed
+const ROLL = 25;        // px that a lifting thumb can roll; any further is a movement of its own
+
+// px of slide that doubles (or halves) the speed: a thumb that is holding moves less than one that swipes
+const DOUBLING = { hold: 105, swipe: 180 };
 
 /**
  * Turns a thumb sliding left and right into a speed.
@@ -49,17 +52,21 @@ const DOUBLING = 105;   // px of slide that doubles (or halves) the speed
  * Equal slides multiply the speed by equal amounts, because that is how changes
  * in pace are felt: 200 to 250 feels like 400 to 500. It works from wherever the
  * thumb was put down, so there is no spot on the screen to find.
+ *
+ * There are two kinds. In a 'hold' the thumb stays down to keep the words going,
+ * and now and then it moves. A 'swipe' is only there to change the speed.
  */
 export class SpeedSlide {
   /** `sign` is 1 when right means faster, -1 when left does. */
-  start(time, x, wpm, sign = 1) {
-    Object.assign(this, { wpm, sign, base: wpm, anchor: x, time, moving: false, movedAt: time, movedX: x });
-    this.past = [[time, wpm]];
+  start(time, x, wpm, sign = 1, kind = 'hold') {
+    Object.assign(this, { wpm, sign, kind, base: wpm, anchor: x, time, x, moving: false, movedAt: time, movedX: x });
+    this.past = [[time, wpm, x]];
   }
 
   move(time, x) {
     const dt = time - this.time;
     this.time = time;
+    this.x = x;
     if (Math.abs(x - this.movedX) > 2) {
       if (this.moving && time - this.movedAt > REST) {
         this.moving = false;
@@ -76,19 +83,29 @@ export class SpeedSlide {
       this.anchor = x; // start from here, so the speed never leaps
       this.base = this.wpm;
     }
-    const exact = this.base * 2 ** (this.sign * (x - this.anchor) / DOUBLING);
+    const exact = this.base * 2 ** (this.sign * (x - this.anchor) / DOUBLING[this.kind]);
     this.wpm = Math.round(clampSpeed(exact) / 5) * 5;
     if (exact !== clampSpeed(exact)) { this.anchor = x; this.base = this.wpm; } // no dead travel past the ends
-    this.past.push([time, this.wpm]);
+    this.past.push([time, this.wpm, x]);
     if (this.past.length > 60) this.past.shift();
     return this.wpm;
   }
 
-  /** The speed to keep once the thumb is lifted. */
+  /**
+   * The speed to keep once the thumb is lifted.
+   *
+   * After a hold, the last moment doesn't count, because a thumb rolls as it
+   * lifts. A swipe often ends in mid-movement, so there the last moment does
+   * count, unless the thumb had come to rest and then only rolled.
+   */
   end(time) {
-    for (let i = this.past.length - 1; i >= 0; i--) {
-      if (this.past[i][0] <= time - LIFT) return (this.wpm = this.past[i][1]);
+    const before = (ms) => this.past.findLast(([t]) => t <= time - ms);
+    const last = before(LIFT) ?? this.past[0];
+    if (this.kind === 'swipe') {
+      const earlier = before(LIFT + 80);
+      const rested = earlier && Math.abs(last[2] - earlier[2]) < 3;
+      if (!rested || Math.abs(this.x - last[2]) > ROLL) return this.wpm;
     }
-    return (this.wpm = this.past[0][1]);
+    return (this.wpm = last[1]);
   }
 }

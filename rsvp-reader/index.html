@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>RSVP Reader</title>
-<meta name="description" content="Read web pages, posts, PDFs and books one word at a time. Hold your thumb on the screen to read, slide it to change speed.">
+<meta name="description" content="Read web pages, posts, PDFs and books one word at a time. Tap Play to read, and slide your thumb to change speed.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob: data:">
@@ -53,21 +53,23 @@
     <article id="page" tabindex="0"></article>
 
     <div id="stage" class="stage">
-      <p class="around before" dir="auto"></p>
+      <div class="around before" aria-hidden="true"><div class="lines"></div></div>
       <div class="word" aria-live="off"><span></span><b></b><span></span></div>
-      <p class="around after" dir="auto"></p>
-      <p id="readout" aria-hidden="true"></p>
+      <div class="around after" aria-hidden="true"><div class="lines"></div></div>
     </div>
 
     <div id="chip" hidden></div>
   </div>
 
   <footer id="panel">
+    <p id="readout" aria-hidden="true"></p>
+    <p id="section" class="facts" hidden><span></span><span></span></p>
     <p class="facts"><span id="where"></span><span id="speed"></span></p>
     <div id="scrub" role="slider" tabindex="0" aria-label="Place in the text" aria-valuemin="0" aria-valuemax="100"><i></i></div>
     <div class="buttons">
+      <button id="switch">RSVP</button>
       <button id="back"><span aria-hidden="true">«</span> Back</button>
-      <button id="switch">One word</button>
+      <button id="play"><span class="icon" aria-hidden="true"></span><span class="name">Play</span></button>
       <button id="ahead">Ahead <span aria-hidden="true">»</span></button>
     </div>
   </footer>
@@ -78,14 +80,16 @@
   <div class="row"><span id="l-speed">Speed</span><div class="stepper" data-setting="speed" role="group" aria-labelledby="l-speed"><button aria-label="Slower">−</button><output></output><button aria-label="Faster">+</button></div></div>
   <div class="row"><span id="l-word">Word size</span><div class="stepper" data-setting="wordSize" role="group" aria-labelledby="l-word"><button aria-label="Smaller">−</button><output></output><button aria-label="Larger">+</button></div></div>
   <div class="row"><span id="l-text">Full text size</span><div class="stepper" data-setting="textSize" role="group" aria-labelledby="l-text"><button aria-label="Smaller">−</button><output></output><button aria-label="Larger">+</button></div></div>
+  <div class="row" role="radiogroup" aria-labelledby="l-around"><span id="l-around">Surrounding text while playing</span><div class="choice"><label><input type="radio" name="around" value="on">On</label><label><input type="radio" name="around" value="off">Off</label></div></div>
   <div class="row" role="radiogroup" aria-labelledby="l-faster"><span id="l-faster">Slide to go faster</span><div class="choice"><label><input type="radio" name="faster" value="left">Left</label><label><input type="radio" name="faster" value="right">Right</label></div></div>
-  <div class="row" role="radiogroup" aria-labelledby="l-lift"><span id="l-lift">When I lift my thumb</span><div class="choice"><label><input type="radio" name="lift" value="word">Word</label><label><input type="radio" name="lift" value="text">Full text</label></div></div>
+  <div class="row" role="radiogroup" aria-labelledby="l-lift"><span id="l-lift">When I pause, show</span><div class="choice"><label><input type="radio" name="lift" value="word">RSVP</label><label><input type="radio" name="lift" value="text">Full text</label></div></div>
   <div class="row" role="radiogroup" aria-labelledby="l-buzz"><span id="l-buzz">Buzz when speed changes</span><div class="choice"><label><input type="radio" name="buzz" value="on">On</label><label><input type="radio" name="buzz" value="off">Off</label></div></div>
   <div class="row" role="radiogroup" aria-labelledby="l-theme"><span id="l-theme">Colors</span><div class="choice"><label><input type="radio" name="theme" value="light">Light</label><label><input type="radio" name="theme" value="dark">Dark</label><label><input type="radio" name="theme" value="auto">Auto</label></div></div>
 </dialog>
 
 <dialog id="contents" closedby="any" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
+  <p class="facts"></p>
   <ol></ol>
 </dialog>
 
@@ -97,8 +101,18 @@
   </form>
 </dialog>
 
+<dialog id="locked" closedby="any" aria-labelledby="locked-title">
+  <h2 id="locked-title">This PDF is locked</h2>
+  <form method="dialog">
+    <p hidden>That password is wrong.</p>
+    <input type="password" aria-label="Password" placeholder="Password" autocomplete="off">
+    <button class="main" value="go">Open</button>
+  </form>
+</dialog>
+
 <dialog id="message" closedby="any">
   <p></p>
+  <p class="facts" hidden></p>
   <form method="dialog"><a class="main" target="_blank" rel="noopener noreferrer" hidden>Open the page</a><button class="main">OK</button></form>
 </dialog>
 

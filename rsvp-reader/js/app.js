@@ -1,6 +1,6 @@
 // Starts the app: your list, opening things, settings, and moving between screens.
 
-import { settings, keep, listDocs, getText, saveDoc, addDoc, removeDoc, emptyInbox } from './store.js';
+import { settings, keep, listDocs, getText, saveDoc, addDoc, removeDoc, nameOf, removeScan, removeScansBut, emptyInbox } from './store.js';
 import { openFile, openAddress, openText, sortText } from './open.js';
 import { SLOWEST, FASTEST } from './pace.js';
 import { PRACTICE } from './practice.js';
@@ -15,27 +15,34 @@ const make = (tag, props = {}, ...children) => {
 
 // ---- Screens ----------------------------------------------------------------
 //
-// The browser's history holds list → full text → one word, in that order, so
+// The browser's history holds list → full text → RSVP view, in that order, so
 // that Android's back gesture steps outwards through them.
 
 let current = null; // the document on the reading screen, without its text
+let unfinished;     // what reads the rest of its pages, if it's a scan and there are any left
 
 /** If the browser's storage fails, you can still open things and read them. They just won't be kept. */
 const docs = () => listDocs().catch((e) => { console.warn(e); return []; });
+
+/** The text of a document in the list: { blocks, toc }, and for a scan that isn't finished also { built, unfinished } (see unfinished.js). */
+async function textOf(doc) {
+  if (!doc.unfinished) return getText(doc.id);
+  const { Unfinished } = await import('./unfinished.js'), unfinished = await Unfinished.load(doc.id);
+  return unfinished && { ...await unfinished.text(), unfinished };
+}
 
 async function route() {
   for (const sheet of document.querySelectorAll('dialog[open]')) sheet.close();
   const { id, view } = history.state ?? {};
   if (!id) {
-    reader.close();
-    current = null;
+    leave();
     await drawList();
     $('reader').hidden = true;
     $('home').hidden = false;
   } else if (current?.id === id) {
     reader.show(view);
   } else {
-    const doc = (await docs()).find((d) => d.id === id), text = doc && await getText(id);
+    const doc = (await docs()).find((d) => d.id === id), text = doc && await textOf(doc);
     if (text) return enter(doc, text, view);
     history.replaceState(null, '');
     await route();
@@ -43,7 +50,15 @@ async function route() {
 }
 addEventListener('popstate', route);
 
+function leave() {
+  reader.close();
+  unfinished?.stop();
+  unfinished = undefined;
+  current = null;
+}
+
 function enter(doc, text, view) {
+  leave();
   current = doc;
   busy();
   $('home').hidden = true;
@@ -51,6 +66,28 @@ function enter(doc, text, view) {
   Object.assign(doc, reader.open({ ...text, ...doc }), { opened: Date.now() });
   saveDoc(doc).catch(console.warn);
   reader.show(view);
+  if (text.unfinished) finishReading(doc, unfinished = text.unfinished);
+}
+
+/** Reads the other pages of a scan, and shows what's on them as it goes. */
+async function finishReading(doc, pages) {
+  const isOpen = () => unfinished === pages;
+  try {
+    await pages.run(reader.pageInView, async (text, done) => {
+      if (!isOpen()) return;
+      reader.refresh(text);
+      if (!done) return;
+      const { blocks, toc } = text;
+      delete doc.unfinished;
+      await addDoc(doc, { blocks, toc });
+      await removeScan(doc.id);
+      if (isOpen()) unfinished = undefined;
+      pages.stop();
+    });
+  } catch (e) {
+    console.warn(e);
+    if (isOpen()) reader.cannotRead();
+  }
 }
 
 /** Goes from the list to a document. */
@@ -69,7 +106,7 @@ reader.start({
   },
   go(view) {
     if (history.state?.view === view) reader.show(view);
-    else if (view === 'text') history.back(); // the one-word view always sits on top of the full text
+    else if (view === 'text') history.back(); // the RSVP view always sits on top of the full text
     else { history.pushState({ ...history.state, view }, ''); reader.show(view); }
   },
 });
@@ -109,18 +146,23 @@ async function drawList() {
 let latest = 0; // counts the things you've asked to open; only the last one gets the screen
 
 async function read(doc) {
-  const turn = ++latest;
-  const text = await getText(doc.id);
-  if (text && turn === latest) go(doc, text, doc.done ? 'word' : 'text'); // something new opens as a page, so you can see what it is and pick a place
+  const turn = ++latest, text = await textOf(doc);
+  if (!text) return say('The text of this is missing. Remove it from your list and open it again.');
+  if (turn === latest) go(doc, text, doc.done ? 'word' : 'text'); // something new opens as a page, so you can see what it is and pick a place
+  else text.unfinished?.stop();
 }
 
 async function discard(doc) {
-  const text = await getText(doc.id);
+  const text = await getText(doc.id); // (a scan that isn't finished has none yet; what there is stays until you can't change your mind any more)
   await removeDoc(doc.id);
   await drawList();
-  busy(make('span', { textContent: 'Removed' }), make('button', { textContent: 'Undo', onclick: async () => { await addDoc(doc, text); busy(); await drawList(); } }));
-  undoTimer = setTimeout(busy, 6000);
+  busy(make('span', { textContent: 'Removed' }), make('button', { textContent: 'Undo', onclick: async () => { await (text ? addDoc(doc, text) : saveDoc(doc)); busy(); await drawList(); } }));
+  undoTimer = setTimeout(() => { busy(); cleanUp(); }, 6000);
 }
+
+/** Scans take a lot of room. This removes those that aren't in the list any more. */
+let keeping; // one that's just being added
+const cleanUp = async () => { try { await removeScansBut([...(await listDocs()).map((d) => d.id), keeping]); } catch (e) { console.warn(e); } };
 
 // ---- Opening things ---------------------------------------------------------
 
@@ -131,10 +173,11 @@ function busy(...content) {
   $('busy').hidden = !content.length;
 }
 
-function say(text, address = '') {
-  const box = $('message');
-  box.querySelector('p').textContent = text;
-  const link = box.querySelector('a');
+function say(text, address = '', details = '') {
+  const box = $('message'), [main, small] = box.querySelectorAll('p'), link = box.querySelector('a');
+  main.textContent = text;
+  small.textContent = details;
+  small.hidden = !details;
   link.hidden = !address;
   if (address) link.href = address;
   box.showModal();
@@ -145,42 +188,71 @@ async function bring(work, address) {
   const turn = ++latest;
   const waiting = () => turn === latest && !current; // you haven't opened something else in the meantime
   busy('Opening…');
+  const slow = address && setTimeout(() => { if (waiting()) busy('Still trying. Some pages take half a minute.'); }, 6000);
+  const onProgress = (how) => {
+    clearTimeout(slow);
+    if (waiting()) busy(typeof how === 'number' ? `Opening… ${Math.round(how * 100)}%` : how);
+  };
+  let found;
   try {
-    const { blocks, toc, begin, ...about } = await work((part) => { if (waiting()) busy(`Opening… ${Math.round(part * 100)}%`); });
-    const doc = await store({ ...about, begin }, { blocks, toc });
-    if (waiting()) go(doc, { blocks, toc }, doc.done ? 'word' : 'text');
-    else if (!current) await drawList();
+    found = await work({ onProgress, askPassword, find });
+    if (found.opened) return waiting() && await read(found); // it's one that you have opened before
+    const doc = await store(found), { blocks, toc, built, unfinished } = found;
+    if (waiting()) go(doc, { blocks, toc, built, unfinished }, doc.done ? 'word' : 'text');
+    else {
+      unfinished?.stop();
+      if (!current) await drawList();
+    }
     navigator.storage?.persist?.(); // asks the browser not to clear the list when space runs low
   } catch (e) {
     console.warn(e);
+    found?.unfinished?.stop();
     if (!waiting()) return;
     busy();
-    say(address ? `${e.message}\n\nYou can still read it: open the page, copy the text, come back, and tap Paste.` : e.message, address);
+    if (e.name === 'AbortError') return; // you chose not to
+    say(address ? `${e.message}\n\nYou can still read it: open the page, copy the text, come back, and tap Paste.` : e.message, address, e.details && `What I tried: ${e.details}`);
+  } finally {
+    clearTimeout(slow);
   }
 }
 
-/** The same text is only kept once, so opening it again takes you back to your place. */
-async function store({ begin, ...about }, text) {
-  const bytes = new TextEncoder().encode(text.blocks.map((b) => b.text).join('\n'));
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-  const id = [...hash.slice(0, 12)].map((n) => n.toString(16).padStart(2, '0')).join('');
-  const known = (await docs()).find((d) => d.id === id);
+const find = async (id) => (await docs()).find((d) => d.id === id);
+
+/** Keeps something new. The same text is only kept once, so opening it again takes you back to your place. */
+async function store({ begin, id, blocks, toc, built, unfinished, ...about }) {
+  id ??= await nameOf(new TextEncoder().encode(blocks.map((b) => b.text).join('\n')));
+  const known = await find(id);
   if (known) return known;
   // A quick estimate. The real number is known once it's on the screen (see enter).
-  const words = text.blocks.reduce((n, b) => n + (b.text.match(/\S+/g)?.length ?? 0), 0);
-  const word = text.blocks[begin].text.match(/\S+/)[0];
+  const words = blocks.reduce((n, b) => n + (b.waiting ?? b.text.match(/\S+/g)?.length ?? 0), 0);
+  const word = blocks[begin].text.match(/\S+/)[0];
   const doc = { ...about, id, words, word, place: { block: begin, offset: 0 }, done: 0, left: words, opened: Date.now() };
-  await addDoc(doc, text).catch(console.warn);
+  if (unfinished) {
+    doc.unfinished = true;
+    keeping = id;
+    await unfinished.save(id).then(() => saveDoc(doc)).catch(console.warn);
+    keeping = undefined;
+  } else await addDoc(doc, { blocks, toc }).catch(console.warn);
   return doc;
+}
+
+/** Asks for the password of a PDF. Nothing if you'd rather not. */
+function askPassword(wrong) {
+  const box = $('locked'), input = box.querySelector('input');
+  box.querySelector('p').hidden = !wrong;
+  input.value = '';
+  box.returnValue = '';
+  box.showModal();
+  return new Promise((done) => box.addEventListener('close', () => done(box.returnValue === 'go' ? input.value : ''), { once: true }));
 }
 
 /** Something pasted or shared: an address to fetch, or the text itself. */
 function take(text, title = '') {
   const found = sortText(text, title);
   if (!found.address) return bring(() => openText(found.text, found.title, found.source));
-  return bring(async () => {
-    try { return await openAddress(found.address, found.title); } catch (e) {
-      if (!found.text) throw e;
+  return bring(async (tools) => {
+    try { return await openAddress(found.address, found.title, tools); } catch (e) {
+      if (!found.text || e.name === 'AbortError') throw e;
       return openText(found.text, found.title, found.address); // apps often share the words along with the link
     }
   }, found.address);
@@ -189,7 +261,7 @@ function take(text, title = '') {
 $('pick').addEventListener('click', () => $('file').click());
 $('file').addEventListener('change', async ({ target }) => {
   const file = target.files[0];
-  if (file) await bring((progress) => openFile(file, progress));
+  if (file) await bring((tools) => openFile(file, tools));
   target.value = '';
 });
 
@@ -211,7 +283,7 @@ async function openShared() {
   const item = (await emptyInbox()).at(-1);
   if (!item) return;
   const file = item.files.find((f) => f.size);
-  if (file) return bring((progress) => openFile(file, progress));
+  if (file) return bring((tools) => openFile(file, tools));
   const text = item.text.includes(item.url) ? item.text : `${item.text}\n${item.url}`;
   if (text.trim()) return take(text, item.title);
 }
@@ -275,12 +347,12 @@ navigator.serviceWorker?.register('sw.js', { type: 'module' }).catch(console.war
 
 applySettings();
 if (!settings.seeded) {
-  const { blocks, toc, begin, ...about } = await openText(PRACTICE);
-  await store({ ...about, title: 'How to use this', begin }, { blocks, toc });
+  await store({ ...await openText(PRACTICE), title: 'How to use this' });
   keep({ seeded: true });
 }
 const shared = new URLSearchParams(location.search).has('shared');
 if (shared) history.replaceState(null, '', './');
 await route();
+await cleanUp();
 document.fonts?.ready.then(() => { if (!current) drawList(); }); // the word on the card has to be measured in the real font
 if (shared) await openShared();

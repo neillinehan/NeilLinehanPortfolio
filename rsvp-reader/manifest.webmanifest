@@ -2,7 +2,7 @@
   "id": "./",
   "name": "RSVP Reader",
   "short_name": "RSVP",
-  "description": "Read web pages, posts, PDFs and books one word at a time. Hold your thumb on the screen to read, slide it to change speed.",
+  "description": "Read web pages, posts, PDFs and books one word at a time. Tap Play to read, and slide your thumb to change speed.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

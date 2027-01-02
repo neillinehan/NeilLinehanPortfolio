@@ -5,7 +5,7 @@
 //                item (its number is in the text), 'q' a quotation, or
 //                'h' a heading, with its level in l, or
 //                'x' something that only makes sense as a whole, such as a table.
-//                The one-word view shows its label instead, for example "[table]".
+//                The RSVP view shows its label instead, for example "[table]".
 
 const LIGATURES = { 'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl', 'ﬅ': 'st', 'ﬆ': 'st' };
 
@@ -30,7 +30,7 @@ export function decode(buffer) {
 
 const CHAPTER = /^(?:chapter|book|part|volume|section|act|scene|canto)\b[\s.:]*(?:[\divxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|the)\b/i;
 const HEADING = /^(?:prologue|epilogue|introduction|preface|foreword|afterword|contents)\.?$|^[IVXLC]{1,7}\.?$/i;
-const capitals = (s) => /^[\p{L}\p{N}“"]/u.test(s) && /\p{Lu}{2}/u.test(s) && !/\p{Ll}/u.test(s) && !/[.,;:]$/.test(s);
+export const capitals = (s) => /^[\p{L}\p{N}“"]/u.test(s) && /\p{Lu}{2}/u.test(s) && !/\p{Ll}/u.test(s) && !/[.,;:]$/.test(s);
 function looksLikeHeading(s) {
   const [line, name, more] = s.split('\n');
   if (s.length > 80 || more !== undefined) return false;
